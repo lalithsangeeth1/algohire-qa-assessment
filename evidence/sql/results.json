@@ -1,0 +1,500 @@
+{
+  "executedAt": "2026-12-05T07:57:27.529Z",
+  "fixedAssessmentClock": "2026-03-01 00:00:00",
+  "engine": "PostgreSQL 19.0 (PGlite 0.6.1) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.13 (e13ee988ce3d87a738dd8f3661d02223308c412a), 32-bit",
+  "sourceFiles": [
+    "sql/schema-and-seed.sql",
+    "sql/queries.sql"
+  ],
+  "results": [
+    {
+      "id": "Q1",
+      "title": "Every room, confirmed booking count, and total booked value.",
+      "sql": "SELECT r.id, r.room_number, r.room_type, COUNT(b.id) AS confirmed_booking_count,\n       COALESCE(SUM(b.totalprice), 0) AS total_booked_value\nFROM rooms r LEFT JOIN bookings b\n  ON b.room_id = r.id AND LOWER(b.status) = 'confirmed'\nGROUP BY r.id, r.room_number, r.room_type ORDER BY r.id;",
+      "rowCount": 7,
+      "rows": [
+        {
+          "id": 1,
+          "room_number": "101",
+          "room_type": "Single",
+          "confirmed_booking_count": 2,
+          "total_booked_value": 17500
+        },
+        {
+          "id": 2,
+          "room_number": "102",
+          "room_type": "Double",
+          "confirmed_booking_count": 3,
+          "total_booked_value": 28000
+        },
+        {
+          "id": 3,
+          "room_number": "103",
+          "room_type": "Twin",
+          "confirmed_booking_count": 1,
+          "total_booked_value": 3800
+        },
+        {
+          "id": 4,
+          "room_number": "201",
+          "room_type": "Family",
+          "confirmed_booking_count": 2,
+          "total_booked_value": 40500
+        },
+        {
+          "id": 5,
+          "room_number": "202",
+          "room_type": "Suite",
+          "confirmed_booking_count": 0,
+          "total_booked_value": 0
+        },
+        {
+          "id": 6,
+          "room_number": "101",
+          "room_type": "Double",
+          "confirmed_booking_count": 1,
+          "total_booked_value": 4000
+        },
+        {
+          "id": 7,
+          "room_number": "203",
+          "room_type": "Single",
+          "confirmed_booking_count": 0,
+          "total_booked_value": 0
+        }
+      ]
+    },
+    {
+      "id": "Q2",
+      "title": "Guests with more than one booking.",
+      "sql": "SELECT g.id, g.firstname, g.lastname, COUNT(b.id) AS booking_count,\n       ARRAY_AGG(b.id ORDER BY b.id) AS booking_ids\nFROM guests g JOIN bookings b ON b.guest_id = g.id\nGROUP BY g.id, g.firstname, g.lastname\nHAVING COUNT(b.id) > 1 ORDER BY g.id;",
+      "rowCount": 3,
+      "rows": [
+        {
+          "id": 1,
+          "firstname": "Rahul",
+          "lastname": "Verma",
+          "booking_count": 2,
+          "booking_ids": [
+            1,
+            10
+          ]
+        },
+        {
+          "id": 2,
+          "firstname": "Meera",
+          "lastname": "Nair",
+          "booking_count": 2,
+          "booking_ids": [
+            2,
+            8
+          ]
+        },
+        {
+          "id": 6,
+          "firstname": "Daniel",
+          "lastname": "Joseph",
+          "booking_count": 2,
+          "booking_ids": [
+            5,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q3",
+      "title": "Rooms free for the whole [2026-03-12, 2026-03-14) stay.",
+      "sql": "SELECT r.id, r.room_number, r.room_type FROM rooms r\nWHERE NOT EXISTS (\n  SELECT 1 FROM bookings b\n  WHERE b.room_id = r.id AND LOWER(b.status) = 'confirmed'\n    AND b.checkin < DATE '2026-03-14' AND b.checkout > DATE '2026-03-12'\n) ORDER BY r.id;",
+      "rowCount": 5,
+      "rows": [
+        {
+          "id": 2,
+          "room_number": "102",
+          "room_type": "Double"
+        },
+        {
+          "id": 3,
+          "room_number": "103",
+          "room_type": "Twin"
+        },
+        {
+          "id": 4,
+          "room_number": "201",
+          "room_type": "Family"
+        },
+        {
+          "id": 5,
+          "room_number": "202",
+          "room_type": "Suite"
+        },
+        {
+          "id": 7,
+          "room_number": "203",
+          "room_type": "Single"
+        }
+      ]
+    },
+    {
+      "id": "Q4",
+      "title": "Confirmed nights intersecting March 2026. Invalid stays count as zero.",
+      "sql": "SELECT r.id, r.room_number,\n       COALESCE(SUM(CASE WHEN b.id IS NULL THEN 0 ELSE GREATEST(0,\n         LEAST(b.checkout, DATE '2026-04-01') -\n         GREATEST(b.checkin, DATE '2026-03-01')) END), 0) AS march_nights\nFROM rooms r LEFT JOIN bookings b\n  ON b.room_id = r.id AND LOWER(b.status) = 'confirmed'\n  AND b.checkin < DATE '2026-04-01' AND b.checkout > DATE '2026-03-01'\nGROUP BY r.id, r.room_number ORDER BY r.id;",
+      "rowCount": 7,
+      "rows": [
+        {
+          "id": 1,
+          "room_number": "101",
+          "march_nights": 7
+        },
+        {
+          "id": 2,
+          "room_number": "102",
+          "march_nights": 3
+        },
+        {
+          "id": 3,
+          "room_number": "103",
+          "march_nights": 0
+        },
+        {
+          "id": 4,
+          "room_number": "201",
+          "march_nights": 3
+        },
+        {
+          "id": 5,
+          "room_number": "202",
+          "march_nights": 0
+        },
+        {
+          "id": 6,
+          "room_number": "101",
+          "march_nights": 1
+        },
+        {
+          "id": 7,
+          "room_number": "203",
+          "march_nights": 0
+        }
+      ]
+    },
+    {
+      "id": "A1",
+      "title": "Overlapping confirmed bookings. Half-open intervals allow same-day turnover.",
+      "sql": "SELECT a.room_id, a.id AS booking_a, b.id AS booking_b,\n       a.checkin AS a_checkin, a.checkout AS a_checkout,\n       b.checkin AS b_checkin, b.checkout AS b_checkout\nFROM bookings a JOIN bookings b ON a.room_id = b.room_id AND a.id < b.id\nWHERE LOWER(a.status) = 'confirmed' AND LOWER(b.status) = 'confirmed'\n  AND a.checkin < b.checkout AND b.checkin < a.checkout\nORDER BY a.room_id, a.id, b.id;",
+      "rowCount": 1,
+      "rows": [
+        {
+          "room_id": 1,
+          "booking_a": 1,
+          "booking_b": 2,
+          "a_checkin": "2026-03-10T00:00:00Z",
+          "a_checkout": "2026-03-14T00:00:00Z",
+          "b_checkin": "2026-03-12T00:00:00Z",
+          "b_checkout": "2026-03-15T00:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "title": "Zero-night and inverted stays.",
+      "sql": "SELECT id, room_id, guest_id, checkin, checkout, checkout - checkin AS nights\nFROM bookings WHERE checkout <= checkin ORDER BY id;",
+      "rowCount": 2,
+      "rows": [
+        {
+          "id": 3,
+          "room_id": 2,
+          "guest_id": 3,
+          "checkin": "2026-03-05T00:00:00Z",
+          "checkout": "2026-03-03T00:00:00Z",
+          "nights": -2
+        },
+        {
+          "id": 4,
+          "room_id": 3,
+          "guest_id": 4,
+          "checkin": "2026-03-20T00:00:00Z",
+          "checkout": "2026-03-20T00:00:00Z",
+          "nights": 0
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "title": "Duplicate room numbers.",
+      "sql": "SELECT room_number, COUNT(*) AS duplicate_count,\n       ARRAY_AGG(id ORDER BY id) AS room_ids\nFROM rooms GROUP BY room_number HAVING COUNT(*) > 1;",
+      "rowCount": 1,
+      "rows": [
+        {
+          "room_number": "101",
+          "duplicate_count": 2,
+          "room_ids": [
+            1,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "title": "Duplicate guests after email normalization.",
+      "sql": "SELECT LOWER(email) AS normalized_email, COUNT(*) AS duplicate_count,\n       ARRAY_AGG(id ORDER BY id) AS guest_ids\nFROM guests GROUP BY LOWER(email) HAVING COUNT(*) > 1;",
+      "rowCount": 1,
+      "rows": [
+        {
+          "normalized_email": "rahul.verma@example.com",
+          "duplicate_count": 2,
+          "guest_ids": [
+            1,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "title": "Case-inconsistent booking statuses.",
+      "sql": "SELECT LOWER(status) AS normalized_status,\n       ARRAY_AGG(DISTINCT status ORDER BY status) AS stored_variants,\n       COUNT(*) AS row_count\nFROM bookings GROUP BY LOWER(status) HAVING COUNT(DISTINCT status) > 1;",
+      "rowCount": 1,
+      "rows": [
+        {
+          "normalized_status": "confirmed",
+          "stored_variants": [
+            "Confirmed",
+            "confirmed"
+          ],
+          "row_count": 10
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "title": "Booking references with no matching room or guest.",
+      "sql": "SELECT b.id, b.room_id, b.guest_id,\n       (r.id IS NULL) AS missing_room, (g.id IS NULL) AS missing_guest\nFROM bookings b LEFT JOIN rooms r ON r.id = b.room_id\nLEFT JOIN guests g ON g.id = b.guest_id\nWHERE r.id IS NULL OR g.id IS NULL ORDER BY b.id;",
+      "rowCount": 2,
+      "rows": [
+        {
+          "id": 6,
+          "room_id": 9,
+          "guest_id": 7,
+          "missing_room": true,
+          "missing_guest": false
+        },
+        {
+          "id": 7,
+          "room_id": 2,
+          "guest_id": 42,
+          "missing_room": false,
+          "missing_guest": true
+        }
+      ]
+    },
+    {
+      "id": "A7",
+      "title": "Message references with no matching guest.",
+      "sql": "SELECT m.id, m.guest_id, m.subject\nFROM messages m LEFT JOIN guests g ON g.id = m.guest_id\nWHERE g.id IS NULL ORDER BY m.id;",
+      "rowCount": 1,
+      "rows": [
+        {
+          "id": 3,
+          "guest_id": 99,
+          "subject": "Refund request"
+        }
+      ]
+    },
+    {
+      "id": "A8",
+      "title": "Missing or malformed guest contacts.",
+      "sql": "SELECT id, email, phone,\n       CASE WHEN email IS NULL OR email !~ '^[^@ ]+@[^@ ]+\\.[^@ ]+$' THEN 'invalid email' END AS email_issue,\n       CASE WHEN phone IS NULL OR BTRIM(phone) = '' THEN 'missing phone' END AS phone_issue\nFROM guests\nWHERE email IS NULL OR email !~ '^[^@ ]+@[^@ ]+\\.[^@ ]+$'\n   OR phone IS NULL OR BTRIM(phone) = '' ORDER BY id;",
+      "rowCount": 2,
+      "rows": [
+        {
+          "id": 3,
+          "email": "arjun.mehta@example.com",
+          "phone": null,
+          "email_issue": null,
+          "phone_issue": "missing phone"
+        },
+        {
+          "id": 5,
+          "email": "fatima.khanexample.com",
+          "phone": "9800000005",
+          "email_issue": "invalid email",
+          "phone_issue": null
+        }
+      ]
+    },
+    {
+      "id": "A9",
+      "title": "Missing or non-positive room prices.",
+      "sql": "SELECT id, room_number, room_type, price_per_night\nFROM rooms WHERE price_per_night IS NULL OR price_per_night <= 0 ORDER BY id;",
+      "rowCount": 2,
+      "rows": [
+        {
+          "id": 5,
+          "room_number": "202",
+          "room_type": "Suite",
+          "price_per_night": null
+        },
+        {
+          "id": 7,
+          "room_number": "203",
+          "room_type": "Single",
+          "price_per_night": 0
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "title": "Booking total differs from room rate multiplied by valid nights.",
+      "sql": "SELECT b.id, b.room_id, b.totalprice, (b.checkout - b.checkin) AS nights,\n       r.price_per_night, (b.checkout - b.checkin) * r.price_per_night AS expected_total,\n       b.totalprice - ((b.checkout - b.checkin) * r.price_per_night) AS difference\nFROM bookings b JOIN rooms r ON r.id = b.room_id\nWHERE b.checkout > b.checkin AND r.price_per_night > 0\n  AND b.totalprice <> (b.checkout - b.checkin) * r.price_per_night ORDER BY b.id;",
+      "rowCount": 1,
+      "rows": [
+        {
+          "id": 8,
+          "room_id": 4,
+          "totalprice": 21000,
+          "nights": 3,
+          "price_per_night": 6500,
+          "expected_total": 19500,
+          "difference": 1500
+        }
+      ]
+    },
+    {
+      "id": "A11",
+      "title": "Exact duplicate payment events.",
+      "sql": "SELECT booking_id, amount, kind, status, paid_at, COUNT(*) AS duplicate_count,\n       ARRAY_AGG(id ORDER BY id) AS payment_ids\nFROM payments GROUP BY booking_id, amount, kind, status, paid_at HAVING COUNT(*) > 1;",
+      "rowCount": 1,
+      "rows": [
+        {
+          "booking_id": 2,
+          "amount": 7500,
+          "kind": "charge",
+          "status": "captured",
+          "paid_at": "2026-02-03T06:01:00Z",
+          "duplicate_count": 2,
+          "payment_ids": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A12",
+      "title": "Captured charge total differs from booking total.",
+      "sql": "SELECT b.id, b.totalprice,\n       COALESCE(SUM(p.amount) FILTER (WHERE LOWER(p.kind) = 'charge' AND LOWER(p.status) = 'captured'), 0) AS captured_amount,\n       COALESCE(SUM(p.amount) FILTER (WHERE LOWER(p.kind) = 'charge' AND LOWER(p.status) = 'captured'), 0) - b.totalprice AS difference\nFROM bookings b LEFT JOIN payments p ON p.booking_id = b.id\nGROUP BY b.id, b.totalprice\nHAVING COALESCE(SUM(p.amount) FILTER (WHERE LOWER(p.kind) = 'charge' AND LOWER(p.status) = 'captured'), 0) <> b.totalprice\nORDER BY b.id;",
+      "rowCount": 7,
+      "rows": [
+        {
+          "id": 2,
+          "totalprice": 7500,
+          "captured_amount": 15000,
+          "difference": 7500
+        },
+        {
+          "id": 3,
+          "totalprice": 8000,
+          "captured_amount": 0,
+          "difference": -8000
+        },
+        {
+          "id": 4,
+          "totalprice": 3800,
+          "captured_amount": 0,
+          "difference": -3800
+        },
+        {
+          "id": 7,
+          "totalprice": 12000,
+          "captured_amount": 0,
+          "difference": -12000
+        },
+        {
+          "id": 8,
+          "totalprice": 21000,
+          "captured_amount": 25000,
+          "difference": 4000
+        },
+        {
+          "id": 10,
+          "totalprice": 8000,
+          "captured_amount": 0,
+          "difference": -8000
+        },
+        {
+          "id": 11,
+          "totalprice": 4000,
+          "captured_amount": 0,
+          "difference": -4000
+        }
+      ]
+    },
+    {
+      "id": "A13",
+      "title": "Payment references with no matching booking.",
+      "sql": "SELECT p.id, p.booking_id, p.amount, p.status\nFROM payments p LEFT JOIN bookings b ON b.id = p.booking_id\nWHERE b.id IS NULL ORDER BY p.id;",
+      "rowCount": 1,
+      "rows": [
+        {
+          "id": 7,
+          "booking_id": 15,
+          "amount": 4000,
+          "status": "captured"
+        }
+      ]
+    },
+    {
+      "id": "A14",
+      "title": "Deposit marked paid without a captured charge.",
+      "sql": "SELECT b.id, b.depositpaid,\n       COUNT(p.id) FILTER (WHERE LOWER(p.status) = 'captured') AS captured_payments\nFROM bookings b LEFT JOIN payments p ON p.booking_id = b.id\nWHERE b.depositpaid = TRUE GROUP BY b.id, b.depositpaid\nHAVING COUNT(p.id) FILTER (WHERE LOWER(p.status) = 'captured') = 0 ORDER BY b.id;",
+      "rowCount": 2,
+      "rows": [
+        {
+          "id": 7,
+          "depositpaid": true,
+          "captured_payments": 0
+        },
+        {
+          "id": 11,
+          "depositpaid": true,
+          "captured_payments": 0
+        }
+      ]
+    },
+    {
+      "id": "A15",
+      "title": "Cancelled booking has a captured charge and no captured refund.",
+      "sql": "SELECT b.id,\n       COALESCE(SUM(p.amount) FILTER (WHERE LOWER(p.kind) = 'charge' AND LOWER(p.status) = 'captured'), 0) AS charges,\n       COALESCE(SUM(p.amount) FILTER (WHERE LOWER(p.kind) = 'refund' AND LOWER(p.status) = 'captured'), 0) AS refunds\nFROM bookings b LEFT JOIN payments p ON p.booking_id = b.id\nWHERE LOWER(b.status) = 'cancelled' GROUP BY b.id\nHAVING COALESCE(SUM(p.amount) FILTER (WHERE LOWER(p.kind) = 'charge' AND LOWER(p.status) = 'captured'), 0) >\n       COALESCE(SUM(p.amount) FILTER (WHERE LOWER(p.kind) = 'refund' AND LOWER(p.status) = 'captured'), 0);",
+      "rowCount": 1,
+      "rows": [
+        {
+          "id": 9,
+          "charges": 7600,
+          "refunds": 0
+        }
+      ]
+    },
+    {
+      "id": "A16",
+      "title": "Impossible or suspicious timestamps against fixed assessment clock.",
+      "sql": "SELECT 'booking_created_after_checkout' AS issue, b.id AS record_id,\n       b.created_at AS event_time, b.checkout::timestamp AS reference_time\nFROM bookings b WHERE b.created_at > b.checkout::timestamp\nUNION ALL\nSELECT 'payment_before_booking_creation', p.id, p.paid_at, b.created_at\nFROM payments p JOIN bookings b ON b.id = p.booking_id WHERE p.paid_at < b.created_at\nUNION ALL\nSELECT 'future_created_or_paid_at', b.id, b.created_at, TIMESTAMP '2026-03-01 00:00:00'\nFROM bookings b WHERE b.created_at > TIMESTAMP '2026-03-01 00:00:00'\nUNION ALL\nSELECT 'future_created_or_paid_at', p.id, p.paid_at, TIMESTAMP '2026-03-01 00:00:00'\nFROM payments p WHERE p.paid_at > TIMESTAMP '2026-03-01 00:00:00'\nORDER BY issue, record_id;",
+      "rowCount": 2,
+      "rows": [
+        {
+          "issue": "booking_created_after_checkout",
+          "record_id": 5,
+          "event_time": "2026-02-20T06:30:00Z",
+          "reference_time": "2026-02-12T18:30:00Z"
+        },
+        {
+          "issue": "payment_before_booking_creation",
+          "record_id": 9,
+          "event_time": "2026-02-15T03:10:00Z",
+          "reference_time": "2026-02-15T03:15:00Z"
+        }
+      ]
+    }
+  ]
+}

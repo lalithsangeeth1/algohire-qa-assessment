@@ -10,7 +10,7 @@ This personal assessment tests the Shady Meadows website, its separate website A
 | Exactly 35 test cases | `test-cases/test-cases.xlsx` |
 | Postman collection and sanitized environment | `api/collection.json`, `api/environment.json` |
 | API, exploratory and automation evidence | `evidence/` |
-| SQL scripts and source blocker disclosure | `sql/` |
+| SQL scripts, audit and execution evidence | `sql/`, `evidence/sql/` |
 | Playwright suite | `automation/` |
 | Walkthrough script | `WALKTHROUGH.md` |
 | Completion audit | `FINAL-STATUS.md` |
@@ -24,6 +24,7 @@ This personal assessment tests the Shady Meadows website, its separate website A
 - Playwright: `npm test`
 - Newman (PowerShell): `.\node_modules\.bin\newman.cmd run api\collection.json -e api\environment.json --env-var username=$env:RBP_USERNAME --env-var password=$env:RBP_PASSWORD`
 - Rebuild workbook: `node scripts/build-workbook.js`
+- Execute SQL audit: `npm run sql:test`
 
 Walkthrough video: **[add final video URL before submission]**
 

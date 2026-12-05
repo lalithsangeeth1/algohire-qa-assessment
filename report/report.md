@@ -3,13 +3,11 @@
 **Candidate:** Lalith Sangeeth Jukant  
 **Execution date:** 5 December 2026 (IST)  
 **Systems:** Shady Meadows website and `/ui-api`; standalone Restful-booker API  
-**Status:** Web and API work executed; SQL source-blocked because the required PDF was not supplied
+**Status:** Web, API, SQL and automation work executed; manual time-box and video tasks disclosed below
 
 ## Executive summary
 
-The highest risk is inconsistent date validation. Both the website availability API and the standalone API accepted impossible stays, including checkout before check-in. The standalone API also persisted a negative price. These behaviors can distort availability, revenue and downstream reporting. Nine defects are documented with genuine evidence: three standalone API issues and six website/UI-API issues. The final Newman run executed 23 requests and 83 assertions (79 passed, 4 failed); the Playwright run executed four tests (2 passed, 2 failed). All records created by testing were removed.
-
-The assessment PDF was not present in the workspace or attachment bundle. Because the brief requires its exact SQL and forbids modifying the dataset, SQL execution and the mandatory SQL defect remain blocked. No SQL rows, outputs or defects were fabricated.
+The highest risk is inconsistent booking integrity. The website and standalone API accepted impossible stays, while the supplied database contained two overlapping confirmed bookings for room 1. The standalone API also persisted a negative price. These defects can corrupt availability, revenue and reporting. Ten defects are documented with saved evidence: three standalone API, six website/UI-API and one SQL data-integrity defect. Newman executed 23 requests and 83 assertions (79 passed, 4 failed); Playwright executed four tests (2 passed, 2 failed); the SQL runner executed four mandatory queries and 16 audit queries. All records created by live testing were removed.
 
 ## 1. Product understanding
 
@@ -114,9 +112,26 @@ The final run executed 23 requests and 83 assertions. Four assertions failed: ze
 
 ## 5. SQL data verification
 
-Blocked by missing source PDF. The repository contains explicit blocker files, the fixed timestamp requirement, required query contracts and audit checklist. No PostgreSQL/DB Fiddle result is claimed. This part must be completed from the original schema/seed before submission.
+The exact assessment schema and seed were recovered from the candidate's assessment email. The source PDF is employer material and is not included in the public repository. Execution used PGlite 0.6.1, a PostgreSQL-compatible WASM engine reporting PostgreSQL 19.0, with fixed time `2026-03-01 00:00:00`. All 20 queries completed; machine-readable and rendered outputs are in `evidence/sql/`.
+
+Mandatory results: Q1 retained every room, including zero-booking rooms; Q2 returned guests 1, 2 and 6 with multiple bookings; Q3 returned rooms 2, 3, 4, 5 and 7 for the half-open stay `[2026-03-12, 2026-03-14)`; Q4 returned March confirmed nights `1=7, 2=3, 3=0, 4=3, 5=0, 6=1, 7=0`.
+
+The audit found overlapping bookings 1/2 for room 1; invalid stays 3/4; duplicate room 101; normalized duplicate guests 1/4; mixed-case status; orphan booking/message/payment references; invalid contact and room-price values; booking 8 priced 1,500 high; duplicate payments 2/3; overpayments; deposit/payment mismatches; a cancelled paid booking without a refund; and impossible timestamps. `sql/README.md` maps each finding to an application hypothesis and database control. The API analogue tests independently confirmed that the standalone API accepts zero-night and inverted stays.
 
 ## 6. Verified bug reports
+
+### BUG-DATA-001 — Confirmed bookings overlap for the same room
+
+- **Category/environment:** SQL data integrity; exact assessment seed on PostgreSQL-compatible PGlite.
+- **Precondition:** fixed assessment dataset loaded unchanged.
+- **Steps:** run audit A1 using half-open stay overlap logic for normalized `confirmed` statuses.
+- **Expected/source:** a physical room cannot have two confirmed stays whose occupied date ranges overlap.
+- **Actual:** room 1 has booking 1 for 10–14 Mar 2026 and booking 2 for 12–15 Mar 2026; overlap is 12–14 Mar.
+- **Severity/priority:** Critical, P0; creates double-booking, guest displacement and revenue/reputation risk.
+- **Reproducibility:** deterministic from supplied seed.
+- **Evidence:** `evidence/sql/results.json`, `evidence/sql/results.md`, query A1.
+- **Likely cause:** non-atomic availability/write flow and no database exclusion constraint.
+- **Fix:** use one transaction plus a GiST exclusion constraint on `room_id` and `daterange(checkin, checkout, '[)')` for confirmed stays; return a clear conflict response.
 
 ### BUG-API-001 — Standalone API persists zero-night bookings
 
@@ -252,8 +267,7 @@ Use run-scoped fictional names, capture generated IDs and delete only those IDs.
 
 ## Limitations and required manual completion
 
-- Attach and read all eight PDF pages; replace SQL blockers with exact schema/seed, execute PostgreSQL queries/audit, add actual outputs and the mandatory SQL bug.
 - Complete three 45–60-minute manual exploratory sessions, retaining genuine start/end times and expanding/skipping coverage explicitly.
 - Run mobile, keyboard/screen-reader and automated accessibility checks.
-- Review every finding personally, record the walkthrough (maximum three minutes), insert its URL, and push only to the personal repository.
+- Review every finding personally, record the walkthrough (maximum three minutes), insert its URL, upload the resume and submit the Google Form.
 

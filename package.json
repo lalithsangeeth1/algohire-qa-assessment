@@ -7,9 +7,11 @@
     "api:test": "newman run api/collection.json -e api/runtime-environment.json --reporters cli,json --reporter-json-export evidence/api/newman-results.json",
     "test": "playwright test --config automation/playwright.config.js",
     "artifacts": "node scripts/build-artifacts.js",
-    "verify": "node scripts/verify-deliverables.js"
+    "verify": "node scripts/verify-deliverables.js",
+    "sql:test": "node scripts/run-sql-audit.js"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
     "@playwright/test": "^1.57.0",
     "exceljs": "^4.4.0",
     "markdown-it": "^14.1.0",

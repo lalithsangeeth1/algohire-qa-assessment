@@ -2,7 +2,7 @@
 
 ## 0:00–0:20 — scope
 
-Show the root README and say: “I tested the public Shady Meadows website and its website API separately from the standalone Restful-booker API. I executed 23 API requests, four Playwright tests and 35 designed cases. All test-created records were cleaned up. SQL remains explicitly blocked because the required PDF was not attached.”
+Show the root README and say: “I tested the public Shady Meadows website and its website API separately from the standalone Restful-booker API. I executed 23 API requests, four Playwright tests, 35 designed cases and 20 PostgreSQL queries. All test-created records were cleaned up.”
 
 ## 0:20–1:40 — chained API workflow
 
@@ -28,5 +28,5 @@ Show the failure screenshot/trace under `evidence/automation/test-results/`. Exp
 
 ## 2:40–3:00 — impact and recommendation
 
-Say: “Invalid stays can progress toward booking and corrupt availability or revenue logic. Enforce `today <= checkin < checkout` in both the UI and backend, return a structured 400 response, and keep the three date-boundary checks in smoke automation. Before submission I will attach the source PDF, complete PostgreSQL verification, add the SQL defect, and insert the final video URL.”
+Say: “The SQL audit also found bookings 1 and 2 double-booked for room 1. Enforce `today <= checkin < checkout`, add an atomic overlap check plus a PostgreSQL exclusion constraint, and retain date-boundary checks in smoke automation. The remaining step is inserting the final video URL.”
 
