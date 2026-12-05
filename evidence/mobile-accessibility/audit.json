@@ -1,0 +1,2260 @@
+{
+  "executedAt": "2026-12-05T08:24:22.061Z",
+  "url": "https://automationintesting.online/",
+  "verdict": "DO NOT SHIP",
+  "visualBaselineVerdict": "INCONCLUSIVE — no approved visual baseline",
+  "results": [
+    {
+      "viewport": {
+        "name": "mobile-375",
+        "width": 375,
+        "height": 812
+      },
+      "layout": {
+        "documentWidth": 375,
+        "viewportWidth": 375,
+        "horizontalOverflow": false,
+        "landmarks": {
+          "header": 0,
+          "nav": 1,
+          "main": 0,
+          "footer": 1,
+          "h1": 1
+        },
+        "interactiveCount": 25,
+        "undersized": [
+          {
+            "tag": "a",
+            "text": "Pigeon",
+            "width": 34,
+            "height": 12
+          },
+          {
+            "tag": "a",
+            "text": "OpenStreetMap",
+            "width": 78,
+            "height": 12
+          },
+          {
+            "tag": "a",
+            "text": "Home",
+            "width": 43,
+            "height": 21
+          },
+          {
+            "tag": "a",
+            "text": "Rooms",
+            "width": 48,
+            "height": 21
+          },
+          {
+            "tag": "a",
+            "text": "Booking",
+            "width": 58,
+            "height": 21
+          },
+          {
+            "tag": "a",
+            "text": "Contact",
+            "width": 55,
+            "height": 21
+          },
+          {
+            "tag": "a",
+            "text": "Cookie-Policy",
+            "width": 84,
+            "height": 19
+          },
+          {
+            "tag": "a",
+            "text": "Admin panel",
+            "width": 78,
+            "height": 19
+          }
+        ],
+        "vitals": {
+          "lcp": 952,
+          "cls": 0
+        }
+      },
+      "consoleErrors": [],
+      "failedResponses": [],
+      "axe": {
+        "violations": [
+          {
+            "id": "button-name",
+            "impact": "critical",
+            "tags": [
+              "cat.name-role-value",
+              "wcag2a",
+              "wcag412",
+              "section508",
+              "section508.22.a",
+              "TTv5",
+              "TT6.a",
+              "EN-301-549",
+              "EN-9.4.1.2",
+              "ACT",
+              "RGAAv4",
+              "RGAA-11.9.1"
+            ],
+            "description": "Ensure buttons have discernible text",
+            "help": "Buttons must have discernible text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=playwright",
+            "nodes": [
+              {
+                "any": [
+                  {
+                    "id": "button-has-visible-text",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element does not have inner text that is visible to screen readers"
+                  },
+                  {
+                    "id": "aria-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "aria-label attribute does not exist or is empty"
+                  },
+                  {
+                    "id": "aria-labelledby",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+                  },
+                  {
+                    "id": "non-empty-title",
+                    "data": {
+                      "messageKey": "noAttr"
+                    },
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element has no title attribute"
+                  },
+                  {
+                    "id": "implicit-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element does not have an implicit (wrapped) <label>"
+                  },
+                  {
+                    "id": "explicit-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element does not have an explicit <label>"
+                  },
+                  {
+                    "id": "presentational-role",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ],
+                "all": [],
+                "none": [],
+                "impact": "critical",
+                "html": "<button class=\"navbar-toggler\" type=\"button\" data-bs-toggle=\"collapse\" data-bs-target=\"#navbarNav\"><span class=\"navbar-toggler-icon\"></span></button>",
+                "target": [
+                  ".navbar-toggler"
+                ],
+                "failureSummary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+              }
+            ]
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "tags": [
+              "cat.color",
+              "wcag2aa",
+              "wcag143",
+              "TTv5",
+              "TT13.c",
+              "EN-301-549",
+              "EN-9.1.4.3",
+              "ACT",
+              "RGAAv4",
+              "RGAA-3.2.1"
+            ],
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+            "nodes": [
+              {
+                "any": [
+                  {
+                    "id": "color-contrast",
+                    "data": {
+                      "fgColor": "#0d6efd",
+                      "bgColor": "#212529",
+                      "contrastRatio": 3.42,
+                      "fontSize": "10.5pt (14px)",
+                      "fontWeight": "normal",
+                      "messageKey": null,
+                      "expectedContrastRatio": "4.5:1"
+                    },
+                    "relatedNodes": [
+                      {
+                        "html": "<footer class=\"bg-dark text-white py-5\">",
+                        "target": [
+                          "footer"
+                        ]
+                      }
+                    ],
+                    "impact": "serious",
+                    "message": "Element has insufficient color contrast of 3.42 (foreground color: #0d6efd, background color: #212529, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                  }
+                ],
+                "all": [],
+                "none": [],
+                "impact": "serious",
+                "html": "<a href=\"http://www.mwtestconsultancy.co.uk\">Mark Winteringham</a>",
+                "target": [
+                  "small > a:nth-child(1)"
+                ],
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.42 (foreground color: #0d6efd, background color: #212529, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "any": [
+                  {
+                    "id": "color-contrast",
+                    "data": {
+                      "fgColor": "#0d6efd",
+                      "bgColor": "#212529",
+                      "contrastRatio": 3.42,
+                      "fontSize": "10.5pt (14px)",
+                      "fontWeight": "normal",
+                      "messageKey": null,
+                      "expectedContrastRatio": "4.5:1"
+                    },
+                    "relatedNodes": [
+                      {
+                        "html": "<footer class=\"bg-dark text-white py-5\">",
+                        "target": [
+                          "footer"
+                        ]
+                      }
+                    ],
+                    "impact": "serious",
+                    "message": "Element has insufficient color contrast of 3.42 (foreground color: #0d6efd, background color: #212529, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                  }
+                ],
+                "all": [],
+                "none": [],
+                "impact": "serious",
+                "html": "<a href=\"/cookie\">Cookie-Policy</a>",
+                "target": [
+                  "a[href$=\"cookie\"]"
+                ],
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.42 (foreground color: #0d6efd, background color: #212529, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "any": [
+                  {
+                    "id": "color-contrast",
+                    "data": {
+                      "fgColor": "#0d6efd",
+                      "bgColor": "#212529",
+                      "contrastRatio": 3.42,
+                      "fontSize": "10.5pt (14px)",
+                      "fontWeight": "normal",
+                      "messageKey": null,
+                      "expectedContrastRatio": "4.5:1"
+                    },
+                    "relatedNodes": [
+                      {
+                        "html": "<footer class=\"bg-dark text-white py-5\">",
+                        "target": [
+                          "footer"
+                        ]
+                      }
+                    ],
+                    "impact": "serious",
+                    "message": "Element has insufficient color contrast of 3.42 (foreground color: #0d6efd, background color: #212529, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                  }
+                ],
+                "all": [],
+                "none": [],
+                "impact": "serious",
+                "html": "<a href=\"/privacy\">Privacy-Policy</a>",
+                "target": [
+                  "a[href$=\"privacy\"]"
+                ],
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.42 (foreground color: #0d6efd, background color: #212529, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "any": [
+                  {
+                    "id": "color-contrast",
+                    "data": {
+                      "fgColor": "#0d6efd",
+                      "bgColor": "#212529",
+                      "contrastRatio": 3.42,
+                      "fontSize": "10.5pt (14px)",
+                      "fontWeight": "normal",
+                      "messageKey": null,
+                      "expectedContrastRatio": "4.5:1"
+                    },
+                    "relatedNodes": [
+                      {
+                        "html": "<footer class=\"bg-dark text-white py-5\">",
+                        "target": [
+                          "footer"
+                        ]
+                      }
+                    ],
+                    "impact": "serious",
+                    "message": "Element has insufficient color contrast of 3.42 (foreground color: #0d6efd, background color: #212529, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                  }
+                ],
+                "all": [],
+                "none": [],
+                "impact": "serious",
+                "html": "<a href=\"/admin\">Admin panel</a>",
+                "target": [
+                  "small > a[href$=\"admin\"]"
+                ],
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.42 (foreground color: #0d6efd, background color: #212529, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ]
+          },
+          {
+            "id": "label",
+            "impact": "critical",
+            "tags": [
+              "cat.forms",
+              "wcag2a",
+              "wcag412",
+              "section508",
+              "section508.22.n",
+              "TTv5",
+              "TT5.c",
+              "EN-301-549",
+              "EN-9.4.1.2",
+              "ACT",
+              "RGAAv4",
+              "RGAA-11.1.1"
+            ],
+            "description": "Ensure every form element has a label",
+            "help": "Form elements must have labels",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label?application=playwright",
+            "nodes": [
+              {
+                "any": [
+                  {
+                    "id": "implicit-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element does not have an implicit (wrapped) <label>"
+                  },
+                  {
+                    "id": "explicit-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element does not have an explicit <label>"
+                  },
+                  {
+                    "id": "aria-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "aria-label attribute does not exist or is empty"
+                  },
+                  {
+                    "id": "aria-labelledby",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+                  },
+                  {
+                    "id": "non-empty-title",
+                    "data": {
+                      "messageKey": "noAttr"
+                    },
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element has no title attribute"
+                  },
+                  {
+                    "id": "non-empty-placeholder",
+                    "data": {
+                      "messageKey": "noAttr"
+                    },
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element has no placeholder attribute"
+                  },
+                  {
+                    "id": "presentational-role",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ],
+                "all": [],
+                "none": [],
+                "impact": "critical",
+                "html": "<input class=\"form-control\" type=\"text\" value=\"05/12/2026\">",
+                "target": [
+                  "input[value=\"05/12/2026\"]"
+                ],
+                "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+              },
+              {
+                "any": [
+                  {
+                    "id": "implicit-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element does not have an implicit (wrapped) <label>"
+                  },
+                  {
+                    "id": "explicit-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element does not have an explicit <label>"
+                  },
+                  {
+                    "id": "aria-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "aria-label attribute does not exist or is empty"
+                  },
+                  {
+                    "id": "aria-labelledby",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+                  },
+                  {
+                    "id": "non-empty-title",
+                    "data": {
+                      "messageKey": "noAttr"
+                    },
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element has no title attribute"
+                  },
+                  {
+                    "id": "non-empty-placeholder",
+                    "data": {
+                      "messageKey": "noAttr"
+                    },
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element has no placeholder attribute"
+                  },
+                  {
+                    "id": "presentational-role",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ],
+                "all": [],
+                "none": [],
+                "impact": "critical",
+                "html": "<input class=\"form-control\" type=\"text\" value=\"06/12/2026\">",
+                "target": [
+                  "input[value=\"06/12/2026\"]"
+                ],
+                "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+              },
+              {
+                "any": [
+                  {
+                    "id": "implicit-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element does not have an implicit (wrapped) <label>"
+                  },
+                  {
+                    "id": "explicit-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element does not have an explicit <label>"
+                  },
+                  {
+                    "id": "aria-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "aria-label attribute does not exist or is empty"
+                  },
+                  {
+                    "id": "aria-labelledby",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+                  },
+                  {
+                    "id": "non-empty-title",
+                    "data": {
+                      "messageKey": "noAttr"
+                    },
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element has no title attribute"
+                  },
+                  {
+                    "id": "non-empty-placeholder",
+                    "data": {
+                      "messageKey": "noAttr"
+                    },
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element has no placeholder attribute"
+                  },
+                  {
+                    "id": "presentational-role",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ],
+                "all": [],
+                "none": [],
+                "impact": "critical",
+                "html": "<textarea data-testid=\"ContactDescription\" class=\"form-control\" id=\"description\" rows=\"5\"></textarea>",
+                "target": [
+                  "#description"
+                ],
+                "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+              }
+            ]
+          },
+          {
+            "id": "link-name",
+            "impact": "serious",
+            "tags": [
+              "cat.name-role-value",
+              "wcag2a",
+              "wcag244",
+              "wcag412",
+              "section508",
+              "section508.22.a",
+              "TTv5",
+              "TT6.a",
+              "EN-301-549",
+              "EN-9.2.4.4",
+              "EN-9.4.1.2",
+              "ACT",
+              "RGAAv4",
+              "RGAA-6.2.1"
+            ],
+            "description": "Ensure links have discernible text",
+            "help": "Links must have discernible text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=playwright",
+            "nodes": [
+              {
+                "any": [
+                  {
+                    "id": "has-visible-text",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "Element does not have text that is visible to screen readers"
+                  },
+                  {
+                    "id": "aria-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "aria-label attribute does not exist or is empty"
+                  },
+                  {
+                    "id": "aria-labelledby",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+                  },
+                  {
+                    "id": "non-empty-title",
+                    "data": {
+                      "messageKey": "noAttr"
+                    },
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "Element has no title attribute"
+                  }
+                ],
+                "all": [],
+                "none": [
+                  {
+                    "id": "focusable-no-name",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "Element is in tab order and does not have accessible text"
+                  }
+                ],
+                "impact": "serious",
+                "html": "<a href=\"#\" class=\"btn btn-sm btn-outline-light rounded-circle\"><i class=\"bi bi-facebook\"></i></a>",
+                "target": [
+                  ".btn-sm.btn-outline-light.rounded-circle:nth-child(1)"
+                ],
+                "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+              },
+              {
+                "any": [
+                  {
+                    "id": "has-visible-text",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "Element does not have text that is visible to screen readers"
+                  },
+                  {
+                    "id": "aria-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "aria-label attribute does not exist or is empty"
+                  },
+                  {
+                    "id": "aria-labelledby",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+                  },
+                  {
+                    "id": "non-empty-title",
+                    "data": {
+                      "messageKey": "noAttr"
+                    },
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "Element has no title attribute"
+                  }
+                ],
+                "all": [],
+                "none": [
+                  {
+                    "id": "focusable-no-name",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "Element is in tab order and does not have accessible text"
+                  }
+                ],
+                "impact": "serious",
+                "html": "<a href=\"#\" class=\"btn btn-sm btn-outline-light rounded-circle\"><i class=\"bi bi-instagram\"></i></a>",
+                "target": [
+                  ".btn-sm.btn-outline-light.rounded-circle:nth-child(2)"
+                ],
+                "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+              },
+              {
+                "any": [
+                  {
+                    "id": "has-visible-text",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "Element does not have text that is visible to screen readers"
+                  },
+                  {
+                    "id": "aria-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "aria-label attribute does not exist or is empty"
+                  },
+                  {
+                    "id": "aria-labelledby",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+                  },
+                  {
+                    "id": "non-empty-title",
+                    "data": {
+                      "messageKey": "noAttr"
+                    },
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "Element has no title attribute"
+                  }
+                ],
+                "all": [],
+                "none": [
+                  {
+                    "id": "focusable-no-name",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "Element is in tab order and does not have accessible text"
+                  }
+                ],
+                "impact": "serious",
+                "html": "<a href=\"#\" class=\"btn btn-sm btn-outline-light rounded-circle\"><i class=\"bi bi-twitter\"></i></a>",
+                "target": [
+                  ".btn-sm.btn-outline-light.rounded-circle:nth-child(3)"
+                ],
+                "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+              }
+            ]
+          }
+        ],
+        "passes": 26,
+        "incomplete": 1
+      }
+    },
+    {
+      "viewport": {
+        "name": "tablet-768",
+        "width": 768,
+        "height": 1024
+      },
+      "layout": {
+        "documentWidth": 768,
+        "viewportWidth": 768,
+        "horizontalOverflow": false,
+        "landmarks": {
+          "header": 0,
+          "nav": 1,
+          "main": 0,
+          "footer": 1,
+          "h1": 1
+        },
+        "interactiveCount": 25,
+        "undersized": [
+          {
+            "tag": "a",
+            "text": "Pigeon",
+            "width": 34,
+            "height": 12
+          },
+          {
+            "tag": "a",
+            "text": "OpenStreetMap",
+            "width": 78,
+            "height": 12
+          },
+          {
+            "tag": "a",
+            "text": "Home",
+            "width": 43,
+            "height": 21
+          },
+          {
+            "tag": "a",
+            "text": "Rooms",
+            "width": 48,
+            "height": 21
+          },
+          {
+            "tag": "a",
+            "text": "Booking",
+            "width": 58,
+            "height": 21
+          },
+          {
+            "tag": "a",
+            "text": "Contact",
+            "width": 55,
+            "height": 21
+          },
+          {
+            "tag": "a",
+            "text": "Mark Winteringham",
+            "width": 123,
+            "height": 19
+          },
+          {
+            "tag": "a",
+            "text": "Cookie-Policy",
+            "width": 84,
+            "height": 19
+          },
+          {
+            "tag": "a",
+            "text": "Privacy-Policy",
+            "width": 84,
+            "height": 19
+          }
+        ],
+        "vitals": {
+          "lcp": 1324,
+          "cls": 0
+        }
+      },
+      "consoleErrors": [],
+      "failedResponses": [],
+      "axe": {
+        "violations": [
+          {
+            "id": "button-name",
+            "impact": "critical",
+            "tags": [
+              "cat.name-role-value",
+              "wcag2a",
+              "wcag412",
+              "section508",
+              "section508.22.a",
+              "TTv5",
+              "TT6.a",
+              "EN-301-549",
+              "EN-9.4.1.2",
+              "ACT",
+              "RGAAv4",
+              "RGAA-11.9.1"
+            ],
+            "description": "Ensure buttons have discernible text",
+            "help": "Buttons must have discernible text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=playwright",
+            "nodes": [
+              {
+                "any": [
+                  {
+                    "id": "button-has-visible-text",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element does not have inner text that is visible to screen readers"
+                  },
+                  {
+                    "id": "aria-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "aria-label attribute does not exist or is empty"
+                  },
+                  {
+                    "id": "aria-labelledby",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+                  },
+                  {
+                    "id": "non-empty-title",
+                    "data": {
+                      "messageKey": "noAttr"
+                    },
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element has no title attribute"
+                  },
+                  {
+                    "id": "implicit-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element does not have an implicit (wrapped) <label>"
+                  },
+                  {
+                    "id": "explicit-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element does not have an explicit <label>"
+                  },
+                  {
+                    "id": "presentational-role",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ],
+                "all": [],
+                "none": [],
+                "impact": "critical",
+                "html": "<button class=\"navbar-toggler\" type=\"button\" data-bs-toggle=\"collapse\" data-bs-target=\"#navbarNav\"><span class=\"navbar-toggler-icon\"></span></button>",
+                "target": [
+                  ".navbar-toggler"
+                ],
+                "failureSummary": "Fix any of the following:\n  Element does not have inner text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+              }
+            ]
+          },
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "tags": [
+              "cat.color",
+              "wcag2aa",
+              "wcag143",
+              "TTv5",
+              "TT13.c",
+              "EN-301-549",
+              "EN-9.1.4.3",
+              "ACT",
+              "RGAAv4",
+              "RGAA-3.2.1"
+            ],
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+            "nodes": [
+              {
+                "any": [
+                  {
+                    "id": "color-contrast",
+                    "data": {
+                      "fgColor": "#0d6efd",
+                      "bgColor": "#212529",
+                      "contrastRatio": 3.42,
+                      "fontSize": "10.5pt (14px)",
+                      "fontWeight": "normal",
+                      "messageKey": null,
+                      "expectedContrastRatio": "4.5:1"
+                    },
+                    "relatedNodes": [
+                      {
+                        "html": "<footer class=\"bg-dark text-white py-5\">",
+                        "target": [
+                          "footer"
+                        ]
+                      }
+                    ],
+                    "impact": "serious",
+                    "message": "Element has insufficient color contrast of 3.42 (foreground color: #0d6efd, background color: #212529, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                  }
+                ],
+                "all": [],
+                "none": [],
+                "impact": "serious",
+                "html": "<a href=\"http://www.mwtestconsultancy.co.uk\">Mark Winteringham</a>",
+                "target": [
+                  "small > a:nth-child(1)"
+                ],
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.42 (foreground color: #0d6efd, background color: #212529, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "any": [
+                  {
+                    "id": "color-contrast",
+                    "data": {
+                      "fgColor": "#0d6efd",
+                      "bgColor": "#212529",
+                      "contrastRatio": 3.42,
+                      "fontSize": "10.5pt (14px)",
+                      "fontWeight": "normal",
+                      "messageKey": null,
+                      "expectedContrastRatio": "4.5:1"
+                    },
+                    "relatedNodes": [
+                      {
+                        "html": "<footer class=\"bg-dark text-white py-5\">",
+                        "target": [
+                          "footer"
+                        ]
+                      }
+                    ],
+                    "impact": "serious",
+                    "message": "Element has insufficient color contrast of 3.42 (foreground color: #0d6efd, background color: #212529, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                  }
+                ],
+                "all": [],
+                "none": [],
+                "impact": "serious",
+                "html": "<a href=\"/cookie\">Cookie-Policy</a>",
+                "target": [
+                  "a[href$=\"cookie\"]"
+                ],
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.42 (foreground color: #0d6efd, background color: #212529, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "any": [
+                  {
+                    "id": "color-contrast",
+                    "data": {
+                      "fgColor": "#0d6efd",
+                      "bgColor": "#212529",
+                      "contrastRatio": 3.42,
+                      "fontSize": "10.5pt (14px)",
+                      "fontWeight": "normal",
+                      "messageKey": null,
+                      "expectedContrastRatio": "4.5:1"
+                    },
+                    "relatedNodes": [
+                      {
+                        "html": "<footer class=\"bg-dark text-white py-5\">",
+                        "target": [
+                          "footer"
+                        ]
+                      }
+                    ],
+                    "impact": "serious",
+                    "message": "Element has insufficient color contrast of 3.42 (foreground color: #0d6efd, background color: #212529, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                  }
+                ],
+                "all": [],
+                "none": [],
+                "impact": "serious",
+                "html": "<a href=\"/privacy\">Privacy-Policy</a>",
+                "target": [
+                  "a[href$=\"privacy\"]"
+                ],
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.42 (foreground color: #0d6efd, background color: #212529, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "any": [
+                  {
+                    "id": "color-contrast",
+                    "data": {
+                      "fgColor": "#0d6efd",
+                      "bgColor": "#212529",
+                      "contrastRatio": 3.42,
+                      "fontSize": "10.5pt (14px)",
+                      "fontWeight": "normal",
+                      "messageKey": null,
+                      "expectedContrastRatio": "4.5:1"
+                    },
+                    "relatedNodes": [
+                      {
+                        "html": "<footer class=\"bg-dark text-white py-5\">",
+                        "target": [
+                          "footer"
+                        ]
+                      }
+                    ],
+                    "impact": "serious",
+                    "message": "Element has insufficient color contrast of 3.42 (foreground color: #0d6efd, background color: #212529, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                  }
+                ],
+                "all": [],
+                "none": [],
+                "impact": "serious",
+                "html": "<a href=\"/admin\">Admin panel</a>",
+                "target": [
+                  "small > a[href$=\"admin\"]"
+                ],
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.42 (foreground color: #0d6efd, background color: #212529, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ]
+          },
+          {
+            "id": "label",
+            "impact": "critical",
+            "tags": [
+              "cat.forms",
+              "wcag2a",
+              "wcag412",
+              "section508",
+              "section508.22.n",
+              "TTv5",
+              "TT5.c",
+              "EN-301-549",
+              "EN-9.4.1.2",
+              "ACT",
+              "RGAAv4",
+              "RGAA-11.1.1"
+            ],
+            "description": "Ensure every form element has a label",
+            "help": "Form elements must have labels",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label?application=playwright",
+            "nodes": [
+              {
+                "any": [
+                  {
+                    "id": "implicit-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element does not have an implicit (wrapped) <label>"
+                  },
+                  {
+                    "id": "explicit-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element does not have an explicit <label>"
+                  },
+                  {
+                    "id": "aria-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "aria-label attribute does not exist or is empty"
+                  },
+                  {
+                    "id": "aria-labelledby",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+                  },
+                  {
+                    "id": "non-empty-title",
+                    "data": {
+                      "messageKey": "noAttr"
+                    },
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element has no title attribute"
+                  },
+                  {
+                    "id": "non-empty-placeholder",
+                    "data": {
+                      "messageKey": "noAttr"
+                    },
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element has no placeholder attribute"
+                  },
+                  {
+                    "id": "presentational-role",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ],
+                "all": [],
+                "none": [],
+                "impact": "critical",
+                "html": "<input class=\"form-control\" type=\"text\" value=\"05/12/2026\">",
+                "target": [
+                  "input[value=\"05/12/2026\"]"
+                ],
+                "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+              },
+              {
+                "any": [
+                  {
+                    "id": "implicit-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element does not have an implicit (wrapped) <label>"
+                  },
+                  {
+                    "id": "explicit-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element does not have an explicit <label>"
+                  },
+                  {
+                    "id": "aria-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "aria-label attribute does not exist or is empty"
+                  },
+                  {
+                    "id": "aria-labelledby",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+                  },
+                  {
+                    "id": "non-empty-title",
+                    "data": {
+                      "messageKey": "noAttr"
+                    },
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element has no title attribute"
+                  },
+                  {
+                    "id": "non-empty-placeholder",
+                    "data": {
+                      "messageKey": "noAttr"
+                    },
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element has no placeholder attribute"
+                  },
+                  {
+                    "id": "presentational-role",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ],
+                "all": [],
+                "none": [],
+                "impact": "critical",
+                "html": "<input class=\"form-control\" type=\"text\" value=\"06/12/2026\">",
+                "target": [
+                  "input[value=\"06/12/2026\"]"
+                ],
+                "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+              },
+              {
+                "any": [
+                  {
+                    "id": "implicit-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element does not have an implicit (wrapped) <label>"
+                  },
+                  {
+                    "id": "explicit-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element does not have an explicit <label>"
+                  },
+                  {
+                    "id": "aria-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "aria-label attribute does not exist or is empty"
+                  },
+                  {
+                    "id": "aria-labelledby",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+                  },
+                  {
+                    "id": "non-empty-title",
+                    "data": {
+                      "messageKey": "noAttr"
+                    },
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element has no title attribute"
+                  },
+                  {
+                    "id": "non-empty-placeholder",
+                    "data": {
+                      "messageKey": "noAttr"
+                    },
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element has no placeholder attribute"
+                  },
+                  {
+                    "id": "presentational-role",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ],
+                "all": [],
+                "none": [],
+                "impact": "critical",
+                "html": "<textarea data-testid=\"ContactDescription\" class=\"form-control\" id=\"description\" rows=\"5\"></textarea>",
+                "target": [
+                  "#description"
+                ],
+                "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+              }
+            ]
+          },
+          {
+            "id": "link-name",
+            "impact": "serious",
+            "tags": [
+              "cat.name-role-value",
+              "wcag2a",
+              "wcag244",
+              "wcag412",
+              "section508",
+              "section508.22.a",
+              "TTv5",
+              "TT6.a",
+              "EN-301-549",
+              "EN-9.2.4.4",
+              "EN-9.4.1.2",
+              "ACT",
+              "RGAAv4",
+              "RGAA-6.2.1"
+            ],
+            "description": "Ensure links have discernible text",
+            "help": "Links must have discernible text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=playwright",
+            "nodes": [
+              {
+                "any": [
+                  {
+                    "id": "has-visible-text",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "Element does not have text that is visible to screen readers"
+                  },
+                  {
+                    "id": "aria-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "aria-label attribute does not exist or is empty"
+                  },
+                  {
+                    "id": "aria-labelledby",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+                  },
+                  {
+                    "id": "non-empty-title",
+                    "data": {
+                      "messageKey": "noAttr"
+                    },
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "Element has no title attribute"
+                  }
+                ],
+                "all": [],
+                "none": [
+                  {
+                    "id": "focusable-no-name",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "Element is in tab order and does not have accessible text"
+                  }
+                ],
+                "impact": "serious",
+                "html": "<a href=\"#\" class=\"btn btn-sm btn-outline-light rounded-circle\"><i class=\"bi bi-facebook\"></i></a>",
+                "target": [
+                  ".btn-sm.btn-outline-light.rounded-circle:nth-child(1)"
+                ],
+                "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+              },
+              {
+                "any": [
+                  {
+                    "id": "has-visible-text",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "Element does not have text that is visible to screen readers"
+                  },
+                  {
+                    "id": "aria-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "aria-label attribute does not exist or is empty"
+                  },
+                  {
+                    "id": "aria-labelledby",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+                  },
+                  {
+                    "id": "non-empty-title",
+                    "data": {
+                      "messageKey": "noAttr"
+                    },
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "Element has no title attribute"
+                  }
+                ],
+                "all": [],
+                "none": [
+                  {
+                    "id": "focusable-no-name",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "Element is in tab order and does not have accessible text"
+                  }
+                ],
+                "impact": "serious",
+                "html": "<a href=\"#\" class=\"btn btn-sm btn-outline-light rounded-circle\"><i class=\"bi bi-instagram\"></i></a>",
+                "target": [
+                  ".btn-sm.btn-outline-light.rounded-circle:nth-child(2)"
+                ],
+                "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+              },
+              {
+                "any": [
+                  {
+                    "id": "has-visible-text",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "Element does not have text that is visible to screen readers"
+                  },
+                  {
+                    "id": "aria-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "aria-label attribute does not exist or is empty"
+                  },
+                  {
+                    "id": "aria-labelledby",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+                  },
+                  {
+                    "id": "non-empty-title",
+                    "data": {
+                      "messageKey": "noAttr"
+                    },
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "Element has no title attribute"
+                  }
+                ],
+                "all": [],
+                "none": [
+                  {
+                    "id": "focusable-no-name",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "Element is in tab order and does not have accessible text"
+                  }
+                ],
+                "impact": "serious",
+                "html": "<a href=\"#\" class=\"btn btn-sm btn-outline-light rounded-circle\"><i class=\"bi bi-twitter\"></i></a>",
+                "target": [
+                  ".btn-sm.btn-outline-light.rounded-circle:nth-child(3)"
+                ],
+                "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+              }
+            ]
+          }
+        ],
+        "passes": 26,
+        "incomplete": 1
+      }
+    },
+    {
+      "viewport": {
+        "name": "desktop-1440",
+        "width": 1440,
+        "height": 900
+      },
+      "layout": {
+        "documentWidth": 1440,
+        "viewportWidth": 1440,
+        "horizontalOverflow": false,
+        "landmarks": {
+          "header": 0,
+          "nav": 1,
+          "main": 0,
+          "footer": 1,
+          "h1": 1
+        },
+        "interactiveCount": 30,
+        "undersized": [
+          {
+            "tag": "a",
+            "text": "Pigeon",
+            "width": 34,
+            "height": 12
+          },
+          {
+            "tag": "a",
+            "text": "OpenStreetMap",
+            "width": 78,
+            "height": 12
+          },
+          {
+            "tag": "a",
+            "text": "Home",
+            "width": 43,
+            "height": 21
+          },
+          {
+            "tag": "a",
+            "text": "Rooms",
+            "width": 48,
+            "height": 21
+          },
+          {
+            "tag": "a",
+            "text": "Booking",
+            "width": 58,
+            "height": 21
+          },
+          {
+            "tag": "a",
+            "text": "Contact",
+            "width": 55,
+            "height": 21
+          },
+          {
+            "tag": "a",
+            "text": "Mark Winteringham",
+            "width": 123,
+            "height": 19
+          },
+          {
+            "tag": "a",
+            "text": "Cookie-Policy",
+            "width": 84,
+            "height": 19
+          },
+          {
+            "tag": "a",
+            "text": "Privacy-Policy",
+            "width": 84,
+            "height": 19
+          },
+          {
+            "tag": "a",
+            "text": "Admin panel",
+            "width": 78,
+            "height": 19
+          }
+        ],
+        "vitals": {
+          "lcp": 560,
+          "cls": 0
+        }
+      },
+      "consoleErrors": [],
+      "failedResponses": [],
+      "axe": {
+        "violations": [
+          {
+            "id": "color-contrast",
+            "impact": "serious",
+            "tags": [
+              "cat.color",
+              "wcag2aa",
+              "wcag143",
+              "TTv5",
+              "TT13.c",
+              "EN-301-549",
+              "EN-9.1.4.3",
+              "ACT",
+              "RGAAv4",
+              "RGAA-3.2.1"
+            ],
+            "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+            "nodes": [
+              {
+                "any": [
+                  {
+                    "id": "color-contrast",
+                    "data": {
+                      "fgColor": "#0d6efd",
+                      "bgColor": "#212529",
+                      "contrastRatio": 3.42,
+                      "fontSize": "10.5pt (14px)",
+                      "fontWeight": "normal",
+                      "messageKey": null,
+                      "expectedContrastRatio": "4.5:1"
+                    },
+                    "relatedNodes": [
+                      {
+                        "html": "<footer class=\"bg-dark text-white py-5\">",
+                        "target": [
+                          "footer"
+                        ]
+                      }
+                    ],
+                    "impact": "serious",
+                    "message": "Element has insufficient color contrast of 3.42 (foreground color: #0d6efd, background color: #212529, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                  }
+                ],
+                "all": [],
+                "none": [],
+                "impact": "serious",
+                "html": "<a href=\"http://www.mwtestconsultancy.co.uk\">Mark Winteringham</a>",
+                "target": [
+                  "small > a:nth-child(1)"
+                ],
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.42 (foreground color: #0d6efd, background color: #212529, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "any": [
+                  {
+                    "id": "color-contrast",
+                    "data": {
+                      "fgColor": "#0d6efd",
+                      "bgColor": "#212529",
+                      "contrastRatio": 3.42,
+                      "fontSize": "10.5pt (14px)",
+                      "fontWeight": "normal",
+                      "messageKey": null,
+                      "expectedContrastRatio": "4.5:1"
+                    },
+                    "relatedNodes": [
+                      {
+                        "html": "<footer class=\"bg-dark text-white py-5\">",
+                        "target": [
+                          "footer"
+                        ]
+                      }
+                    ],
+                    "impact": "serious",
+                    "message": "Element has insufficient color contrast of 3.42 (foreground color: #0d6efd, background color: #212529, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                  }
+                ],
+                "all": [],
+                "none": [],
+                "impact": "serious",
+                "html": "<a href=\"/cookie\">Cookie-Policy</a>",
+                "target": [
+                  "a[href$=\"cookie\"]"
+                ],
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.42 (foreground color: #0d6efd, background color: #212529, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "any": [
+                  {
+                    "id": "color-contrast",
+                    "data": {
+                      "fgColor": "#0d6efd",
+                      "bgColor": "#212529",
+                      "contrastRatio": 3.42,
+                      "fontSize": "10.5pt (14px)",
+                      "fontWeight": "normal",
+                      "messageKey": null,
+                      "expectedContrastRatio": "4.5:1"
+                    },
+                    "relatedNodes": [
+                      {
+                        "html": "<footer class=\"bg-dark text-white py-5\">",
+                        "target": [
+                          "footer"
+                        ]
+                      }
+                    ],
+                    "impact": "serious",
+                    "message": "Element has insufficient color contrast of 3.42 (foreground color: #0d6efd, background color: #212529, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                  }
+                ],
+                "all": [],
+                "none": [],
+                "impact": "serious",
+                "html": "<a href=\"/privacy\">Privacy-Policy</a>",
+                "target": [
+                  "a[href$=\"privacy\"]"
+                ],
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.42 (foreground color: #0d6efd, background color: #212529, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              },
+              {
+                "any": [
+                  {
+                    "id": "color-contrast",
+                    "data": {
+                      "fgColor": "#0d6efd",
+                      "bgColor": "#212529",
+                      "contrastRatio": 3.42,
+                      "fontSize": "10.5pt (14px)",
+                      "fontWeight": "normal",
+                      "messageKey": null,
+                      "expectedContrastRatio": "4.5:1"
+                    },
+                    "relatedNodes": [
+                      {
+                        "html": "<footer class=\"bg-dark text-white py-5\">",
+                        "target": [
+                          "footer"
+                        ]
+                      }
+                    ],
+                    "impact": "serious",
+                    "message": "Element has insufficient color contrast of 3.42 (foreground color: #0d6efd, background color: #212529, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+                  }
+                ],
+                "all": [],
+                "none": [],
+                "impact": "serious",
+                "html": "<a href=\"/admin\">Admin panel</a>",
+                "target": [
+                  "small > a[href$=\"admin\"]"
+                ],
+                "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.42 (foreground color: #0d6efd, background color: #212529, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ]
+          },
+          {
+            "id": "label",
+            "impact": "critical",
+            "tags": [
+              "cat.forms",
+              "wcag2a",
+              "wcag412",
+              "section508",
+              "section508.22.n",
+              "TTv5",
+              "TT5.c",
+              "EN-301-549",
+              "EN-9.4.1.2",
+              "ACT",
+              "RGAAv4",
+              "RGAA-11.1.1"
+            ],
+            "description": "Ensure every form element has a label",
+            "help": "Form elements must have labels",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label?application=playwright",
+            "nodes": [
+              {
+                "any": [
+                  {
+                    "id": "implicit-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element does not have an implicit (wrapped) <label>"
+                  },
+                  {
+                    "id": "explicit-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element does not have an explicit <label>"
+                  },
+                  {
+                    "id": "aria-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "aria-label attribute does not exist or is empty"
+                  },
+                  {
+                    "id": "aria-labelledby",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+                  },
+                  {
+                    "id": "non-empty-title",
+                    "data": {
+                      "messageKey": "noAttr"
+                    },
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element has no title attribute"
+                  },
+                  {
+                    "id": "non-empty-placeholder",
+                    "data": {
+                      "messageKey": "noAttr"
+                    },
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element has no placeholder attribute"
+                  },
+                  {
+                    "id": "presentational-role",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ],
+                "all": [],
+                "none": [],
+                "impact": "critical",
+                "html": "<input class=\"form-control\" type=\"text\" value=\"05/12/2026\">",
+                "target": [
+                  "input[value=\"05/12/2026\"]"
+                ],
+                "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+              },
+              {
+                "any": [
+                  {
+                    "id": "implicit-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element does not have an implicit (wrapped) <label>"
+                  },
+                  {
+                    "id": "explicit-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element does not have an explicit <label>"
+                  },
+                  {
+                    "id": "aria-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "aria-label attribute does not exist or is empty"
+                  },
+                  {
+                    "id": "aria-labelledby",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+                  },
+                  {
+                    "id": "non-empty-title",
+                    "data": {
+                      "messageKey": "noAttr"
+                    },
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element has no title attribute"
+                  },
+                  {
+                    "id": "non-empty-placeholder",
+                    "data": {
+                      "messageKey": "noAttr"
+                    },
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element has no placeholder attribute"
+                  },
+                  {
+                    "id": "presentational-role",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ],
+                "all": [],
+                "none": [],
+                "impact": "critical",
+                "html": "<input class=\"form-control\" type=\"text\" value=\"06/12/2026\">",
+                "target": [
+                  "input[value=\"06/12/2026\"]"
+                ],
+                "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+              },
+              {
+                "any": [
+                  {
+                    "id": "implicit-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element does not have an implicit (wrapped) <label>"
+                  },
+                  {
+                    "id": "explicit-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element does not have an explicit <label>"
+                  },
+                  {
+                    "id": "aria-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "aria-label attribute does not exist or is empty"
+                  },
+                  {
+                    "id": "aria-labelledby",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+                  },
+                  {
+                    "id": "non-empty-title",
+                    "data": {
+                      "messageKey": "noAttr"
+                    },
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element has no title attribute"
+                  },
+                  {
+                    "id": "non-empty-placeholder",
+                    "data": {
+                      "messageKey": "noAttr"
+                    },
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element has no placeholder attribute"
+                  },
+                  {
+                    "id": "presentational-role",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "critical",
+                    "message": "Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ],
+                "all": [],
+                "none": [],
+                "impact": "critical",
+                "html": "<textarea data-testid=\"ContactDescription\" class=\"form-control\" id=\"description\" rows=\"5\"></textarea>",
+                "target": [
+                  "#description"
+                ],
+                "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+              }
+            ]
+          },
+          {
+            "id": "link-name",
+            "impact": "serious",
+            "tags": [
+              "cat.name-role-value",
+              "wcag2a",
+              "wcag244",
+              "wcag412",
+              "section508",
+              "section508.22.a",
+              "TTv5",
+              "TT6.a",
+              "EN-301-549",
+              "EN-9.2.4.4",
+              "EN-9.4.1.2",
+              "ACT",
+              "RGAAv4",
+              "RGAA-6.2.1"
+            ],
+            "description": "Ensure links have discernible text",
+            "help": "Links must have discernible text",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=playwright",
+            "nodes": [
+              {
+                "any": [
+                  {
+                    "id": "has-visible-text",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "Element does not have text that is visible to screen readers"
+                  },
+                  {
+                    "id": "aria-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "aria-label attribute does not exist or is empty"
+                  },
+                  {
+                    "id": "aria-labelledby",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+                  },
+                  {
+                    "id": "non-empty-title",
+                    "data": {
+                      "messageKey": "noAttr"
+                    },
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "Element has no title attribute"
+                  }
+                ],
+                "all": [],
+                "none": [
+                  {
+                    "id": "focusable-no-name",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "Element is in tab order and does not have accessible text"
+                  }
+                ],
+                "impact": "serious",
+                "html": "<a href=\"#\" class=\"btn btn-sm btn-outline-light rounded-circle\"><i class=\"bi bi-facebook\"></i></a>",
+                "target": [
+                  ".btn-sm.btn-outline-light.rounded-circle:nth-child(1)"
+                ],
+                "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+              },
+              {
+                "any": [
+                  {
+                    "id": "has-visible-text",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "Element does not have text that is visible to screen readers"
+                  },
+                  {
+                    "id": "aria-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "aria-label attribute does not exist or is empty"
+                  },
+                  {
+                    "id": "aria-labelledby",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+                  },
+                  {
+                    "id": "non-empty-title",
+                    "data": {
+                      "messageKey": "noAttr"
+                    },
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "Element has no title attribute"
+                  }
+                ],
+                "all": [],
+                "none": [
+                  {
+                    "id": "focusable-no-name",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "Element is in tab order and does not have accessible text"
+                  }
+                ],
+                "impact": "serious",
+                "html": "<a href=\"#\" class=\"btn btn-sm btn-outline-light rounded-circle\"><i class=\"bi bi-instagram\"></i></a>",
+                "target": [
+                  ".btn-sm.btn-outline-light.rounded-circle:nth-child(2)"
+                ],
+                "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+              },
+              {
+                "any": [
+                  {
+                    "id": "has-visible-text",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "Element does not have text that is visible to screen readers"
+                  },
+                  {
+                    "id": "aria-label",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "aria-label attribute does not exist or is empty"
+                  },
+                  {
+                    "id": "aria-labelledby",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+                  },
+                  {
+                    "id": "non-empty-title",
+                    "data": {
+                      "messageKey": "noAttr"
+                    },
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "Element has no title attribute"
+                  }
+                ],
+                "all": [],
+                "none": [
+                  {
+                    "id": "focusable-no-name",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "serious",
+                    "message": "Element is in tab order and does not have accessible text"
+                  }
+                ],
+                "impact": "serious",
+                "html": "<a href=\"#\" class=\"btn btn-sm btn-outline-light rounded-circle\"><i class=\"bi bi-twitter\"></i></a>",
+                "target": [
+                  ".btn-sm.btn-outline-light.rounded-circle:nth-child(3)"
+                ],
+                "failureSummary": "Fix all of the following:\n  Element is in tab order and does not have accessible text\n\nFix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+              }
+            ]
+          }
+        ],
+        "passes": 26,
+        "incomplete": 1
+      }
+    }
+  ],
+  "keyboard": {
+    "focusOrder": [
+      {
+        "tag": "a",
+        "text": "Shady Meadows B&B",
+        "type": null,
+        "visibleIndicator": true
+      },
+      {
+        "tag": "a",
+        "text": "Rooms",
+        "type": null,
+        "visibleIndicator": true
+      },
+      {
+        "tag": "a",
+        "text": "Booking",
+        "type": null,
+        "visibleIndicator": true
+      },
+      {
+        "tag": "a",
+        "text": "Amenities",
+        "type": null,
+        "visibleIndicator": true
+      },
+      {
+        "tag": "a",
+        "text": "Location",
+        "type": null,
+        "visibleIndicator": true
+      },
+      {
+        "tag": "a",
+        "text": "Contact",
+        "type": null,
+        "visibleIndicator": true
+      },
+      {
+        "tag": "a",
+        "text": "Admin",
+        "type": null,
+        "visibleIndicator": true
+      },
+      {
+        "tag": "a",
+        "text": "Book Now",
+        "type": null,
+        "visibleIndicator": true
+      },
+      {
+        "tag": "input",
+        "text": "",
+        "type": "text",
+        "visibleIndicator": true
+      },
+      {
+        "tag": "input",
+        "text": "",
+        "type": "text",
+        "visibleIndicator": true
+      },
+      {
+        "tag": "button",
+        "text": "Check Availability",
+        "type": "button",
+        "visibleIndicator": true
+      },
+      {
+        "tag": "a",
+        "text": "Book now",
+        "type": null,
+        "visibleIndicator": true
+      },
+      {
+        "tag": "a",
+        "text": "Book now",
+        "type": null,
+        "visibleIndicator": true
+      },
+      {
+        "tag": "a",
+        "text": "Book now",
+        "type": null,
+        "visibleIndicator": true
+      },
+      {
+        "tag": "a",
+        "text": "Pigeon",
+        "type": null,
+        "visibleIndicator": true
+      },
+      {
+        "tag": "a",
+        "text": "OpenStreetMap",
+        "type": null,
+        "visibleIndicator": true
+      },
+      {
+        "tag": "input",
+        "text": "",
+        "type": "text",
+        "visibleIndicator": true
+      },
+      {
+        "tag": "input",
+        "text": "",
+        "type": "email",
+        "visibleIndicator": true
+      }
+    ],
+    "manualScreenReaderRequired": true
+  },
+  "summary": {
+    "uniqueViolationRules": 4,
+    "seriousOrCriticalRules": 4,
+    "violations": [
+      {
+        "id": "button-name",
+        "impact": "critical",
+        "help": "Buttons must have discernible text",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=playwright",
+        "viewports": [
+          "mobile-375",
+          "tablet-768"
+        ],
+        "nodes": 2
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "viewports": [
+          "mobile-375",
+          "tablet-768",
+          "desktop-1440"
+        ],
+        "nodes": 12
+      },
+      {
+        "id": "label",
+        "impact": "critical",
+        "help": "Form elements must have labels",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label?application=playwright",
+        "viewports": [
+          "mobile-375",
+          "tablet-768",
+          "desktop-1440"
+        ],
+        "nodes": 9
+      },
+      {
+        "id": "link-name",
+        "impact": "serious",
+        "help": "Links must have discernible text",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=playwright",
+        "viewports": [
+          "mobile-375",
+          "tablet-768",
+          "desktop-1440"
+        ],
+        "nodes": 9
+      }
+    ]
+  }
+}

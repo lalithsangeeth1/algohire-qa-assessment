@@ -9,9 +9,11 @@
     "artifacts": "node scripts/build-artifacts.js",
     "verify": "node scripts/verify-deliverables.js",
     "sql:test": "node scripts/run-sql-audit.js",
+    "qa:mobile-a11y": "node scripts/mobile-accessibility-audit.js",
     "video:render": "remotion render video/index.jsx QA-Walkthrough walkthrough/algohire-qa-walkthrough.mp4 --public-dir=video/public --codec=h264 --crf=20"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@electric-sql/pglite": "^0.6.1",
     "@playwright/test": "^1.57.0",
     "@remotion/cli": "^4.0.548",

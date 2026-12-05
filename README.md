@@ -25,6 +25,7 @@ This personal assessment tests the Shady Meadows website, its separate website A
 - Newman (PowerShell): `.\node_modules\.bin\newman.cmd run api\collection.json -e api\environment.json --env-var username=$env:RBP_USERNAME --env-var password=$env:RBP_PASSWORD`
 - Rebuild workbook: `node scripts/build-workbook.js`
 - Execute SQL audit: `npm run sql:test`
+- Execute mobile/accessibility audit: `npm run qa:mobile-a11y`
 
 Walkthrough video: [play or download the 2:30 narrated MP4](walkthrough/algohire-qa-walkthrough.mp4).
 

@@ -29,7 +29,7 @@
 
 ## Actual execution totals
 
-- Designed test cases: **35** — Passed 21, Failed 11, Blocked 0, Not Run 3.
+- Designed test cases: **35** — Passed 23, Failed 12, Blocked 0, Not Run 0.
 - Newman: **23 requests**, 83 assertions — Passed 79, Failed 4. Average 121 ms; maximum under 5,000 ms.
 - Playwright: **4 tests** — Passed 2, Failed 2. Failures are the past/inverted date defects.
 - Exploratory: **3 real short charters**, not the requested 45–60 minutes.
@@ -51,7 +51,7 @@ Executed the exact assessment seed in PostgreSQL-compatible PGlite using fixed t
 ## Remaining manual activities
 
 1. Conduct three genuine 45–60-minute exploratory sessions; replace or extend the short-charter notes.
-2. Run mobile, keyboard/screen-reader and automated accessibility coverage.
+2. Run a manual screen-reader and complete keyboard journey; automated mobile/axe coverage is complete.
 3. Review the report and workbook in your own words; verify findings after environment resets.
 4. Watch the complete walkthrough, upload the resume, and submit the Google Form.
 

@@ -93,7 +93,13 @@ The requested 45–60-minute time boxes could not honestly be completed in this 
 
 ## 3. Test-case design and execution
 
-`test-cases/test-cases.xlsx` contains exactly 35 cases: UI 5, UX 5, Functional 12, Negative and edge 7, Integration 3, Non-functional 3. Exactly eight are marked automation candidates with risk/value reasons. Current status is 21 Passed, 11 Failed and 3 Not Run. The workbook includes all required columns, filters, frozen headers, wrapped text, status colors and a summary sheet.
+`test-cases/test-cases.xlsx` contains exactly 35 cases: UI 5, UX 5, Functional 12, Negative and edge 7, Integration 3, Non-functional 3. Exactly eight are marked automation candidates with risk/value reasons. Current status is 23 Passed, 12 Failed and 0 Not Run. The workbook includes all required columns, filters, frozen headers, wrapped text, status colors and a summary sheet.
+
+### Mobile and automated accessibility follow-up
+
+Read-only checks covered the public home page at 375×812, 768×1024 and 1440×900. No horizontal overflow, console errors or HTTP 4xx/5xx responses occurred. Observed LCP was 560–1,324 ms and CLS was 0.000. Visual regression remains inconclusive because no approved baseline exists.
+
+Axe found four unique serious/critical WCAG rule groups: an unnamed mobile menu button, unlabeled date/message controls, unnamed social links and insufficient footer-link contrast. The first 18 keyboard targets followed a logical order and exposed a visible focus indicator. Eight to ten visible targets per viewport measured below 24×24 CSS pixels. Automated verdict: **DO NOT SHIP**. This audit covers only part of WCAG; a manual screen-reader and complete keyboard journey remain required. Evidence is in `evidence/mobile-accessibility/`.
 
 ## 4. API testing
 
@@ -268,6 +274,6 @@ Use run-scoped fictional names, capture generated IDs and delete only those IDs.
 ## Limitations and required manual completion
 
 - Complete three 45–60-minute manual exploratory sessions, retaining genuine start/end times and expanding/skipping coverage explicitly.
-- Run mobile, keyboard/screen-reader and automated accessibility checks.
+- Run a manual screen-reader and complete keyboard journey; automated mobile/axe coverage is complete.
 - Review every finding and the 2:30 walkthrough video personally, upload the resume and submit the Google Form.
 
