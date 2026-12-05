@@ -1,0 +1,14 @@
+{
+  "matched": [
+    6
+  ],
+  "outcomes": [
+    {
+      "id": 6,
+      "status": 200,
+      "body": "{\"success\":true}"
+    }
+  ],
+  "remaining": [],
+  "verifiedAt": "2026-12-05T05:44:02.722Z"
+}

@@ -1,0 +1,308 @@
+{
+  "source": "https://restful-booker.herokuapp.com/apidoc/index.html",
+  "httpStatus": 200,
+  "startedAt": "2026-12-05T05:54:13.909Z",
+  "capturedAt": "2026-12-05T05:54:17.606Z",
+  "browser": "158.0.8127.108",
+  "headings": [
+    "restful-booker",
+    "API documentation for the playground API restful-booker. Click here to go back to Home",
+    "Auth",
+    "Auth - CreateToken",
+    "Header",
+    "Request body",
+    "Success 200",
+    "Booking",
+    "Booking - GetBookingIds",
+    "Parameter",
+    "Success 200",
+    "Booking - GetBooking",
+    "Header",
+    "Url Parameter",
+    "Success 200",
+    "Booking - CreateBooking",
+    "Header",
+    "Request body",
+    "Success 200",
+    "Booking - UpdateBooking",
+    "Header",
+    "Url Parameter",
+    "Request body",
+    "Success 200",
+    "Booking - PartialUpdateBooking",
+    "Header",
+    "Url Parameter",
+    "Request body",
+    "Success 200",
+    "Booking - DeleteBooking",
+    "Header",
+    "Url Parameter",
+    "Success 200",
+    "Ping",
+    "Ping - HealthCheck",
+    "Success 200"
+  ],
+  "links": [
+    {
+      "text": "Auth",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#api-Auth"
+    },
+    {
+      "text": "CreateToken",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#api-Auth-CreateToken"
+    },
+    {
+      "text": "Booking",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#api-Booking"
+    },
+    {
+      "text": "GetBookingIds",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#api-Booking-GetBookings"
+    },
+    {
+      "text": "GetBooking",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#api-Booking-GetBooking"
+    },
+    {
+      "text": "CreateBooking",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#api-Booking-CreateBooking"
+    },
+    {
+      "text": "UpdateBooking",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#api-Booking-UpdateBooking"
+    },
+    {
+      "text": "PartialUpdateBooking",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#api-Booking-PartialUpdateBooking"
+    },
+    {
+      "text": "DeleteBooking",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#api-Booking-DeleteBooking"
+    },
+    {
+      "text": "Ping",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#api-Ping"
+    },
+    {
+      "text": "HealthCheck",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#api-Ping-Ping"
+    },
+    {
+      "text": "Click here to go back to Home",
+      "href": "https://restful-booker.herokuapp.com/"
+    },
+    {
+      "text": "Compare all with predecessor",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#"
+    },
+    {
+      "text": "show up to version:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#"
+    },
+    {
+      "text": "1.0.0",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#"
+    },
+    {
+      "text": "compare changes to:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#"
+    },
+    {
+      "text": "1.0.0",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#"
+    },
+    {
+      "text": "Example 1:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#examples-Auth-CreateToken-1_0_0-0"
+    },
+    {
+      "text": "Response:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#success-examples-Auth-CreateToken-1_0_0-0"
+    },
+    {
+      "text": "compare changes to:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#"
+    },
+    {
+      "text": "1.0.0",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#"
+    },
+    {
+      "text": "Example 1 (All IDs):",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#examples-Booking-GetBookings-1_0_0-0"
+    },
+    {
+      "text": "Example 2 (Filter by name):",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#examples-Booking-GetBookings-1_0_0-1"
+    },
+    {
+      "text": "Example 3 (Filter by checkin/checkout date):",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#examples-Booking-GetBookings-1_0_0-2"
+    },
+    {
+      "text": "Response:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#success-examples-Booking-GetBookings-1_0_0-0"
+    },
+    {
+      "text": "compare changes to:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#"
+    },
+    {
+      "text": "1.0.0",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#"
+    },
+    {
+      "text": "Example 1 (Get booking):",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#examples-Booking-GetBooking-1_0_0-0"
+    },
+    {
+      "text": "JSON Response:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#success-examples-Booking-GetBooking-1_0_0-0"
+    },
+    {
+      "text": "XML Response:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#success-examples-Booking-GetBooking-1_0_0-1"
+    },
+    {
+      "text": "URL Response:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#success-examples-Booking-GetBooking-1_0_0-2"
+    },
+    {
+      "text": "compare changes to:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#"
+    },
+    {
+      "text": "1.0.0",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#"
+    },
+    {
+      "text": "JSON example usage:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#examples-Booking-CreateBooking-1_0_0-0"
+    },
+    {
+      "text": "XML example usage:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#examples-Booking-CreateBooking-1_0_0-1"
+    },
+    {
+      "text": "URLencoded example usage:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#examples-Booking-CreateBooking-1_0_0-2"
+    },
+    {
+      "text": "JSON Response:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#success-examples-Booking-CreateBooking-1_0_0-0"
+    },
+    {
+      "text": "XML Response:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#success-examples-Booking-CreateBooking-1_0_0-1"
+    },
+    {
+      "text": "URL Response:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#success-examples-Booking-CreateBooking-1_0_0-2"
+    },
+    {
+      "text": "compare changes to:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#"
+    },
+    {
+      "text": "1.0.0",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#"
+    },
+    {
+      "text": "JSON example usage:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#examples-Booking-UpdateBooking-1_0_0-0"
+    },
+    {
+      "text": "XML example usage:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#examples-Booking-UpdateBooking-1_0_0-1"
+    },
+    {
+      "text": "URLencoded example usage:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#examples-Booking-UpdateBooking-1_0_0-2"
+    },
+    {
+      "text": "JSON Response:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#success-examples-Booking-UpdateBooking-1_0_0-0"
+    },
+    {
+      "text": "XML Response:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#success-examples-Booking-UpdateBooking-1_0_0-1"
+    },
+    {
+      "text": "URL Response:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#success-examples-Booking-UpdateBooking-1_0_0-2"
+    },
+    {
+      "text": "compare changes to:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#"
+    },
+    {
+      "text": "1.0.0",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#"
+    },
+    {
+      "text": "JSON example usage:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#examples-Booking-PartialUpdateBooking-1_0_0-0"
+    },
+    {
+      "text": "XML example usage:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#examples-Booking-PartialUpdateBooking-1_0_0-1"
+    },
+    {
+      "text": "URLencoded example usage:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#examples-Booking-PartialUpdateBooking-1_0_0-2"
+    },
+    {
+      "text": "JSON Response:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#success-examples-Booking-PartialUpdateBooking-1_0_0-0"
+    },
+    {
+      "text": "XML Response:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#success-examples-Booking-PartialUpdateBooking-1_0_0-1"
+    },
+    {
+      "text": "URL Response:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#success-examples-Booking-PartialUpdateBooking-1_0_0-2"
+    },
+    {
+      "text": "compare changes to:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#"
+    },
+    {
+      "text": "1.0.0",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#"
+    },
+    {
+      "text": "Example 1 (Cookie):",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#examples-Booking-DeleteBooking-1_0_0-0"
+    },
+    {
+      "text": "Example 2 (Basic auth):",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#examples-Booking-DeleteBooking-1_0_0-1"
+    },
+    {
+      "text": "Response:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#success-examples-Booking-DeleteBooking-1_0_0-0"
+    },
+    {
+      "text": "compare changes to:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#"
+    },
+    {
+      "text": "1.0.0",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#"
+    },
+    {
+      "text": "Ping server:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#examples-Ping-Ping-1_0_0-0"
+    },
+    {
+      "text": "Response:",
+      "href": "https://restful-booker.herokuapp.com/apidoc/index.html#success-examples-Ping-Ping-1_0_0-0"
+    },
+    {
+      "text": "apidoc",
+      "href": "https://apidocjs.com/"
+    }
+  ],
+  "text": "x\nAuth\nCreateToken\nBooking\nGetBookingIds\nGetBooking\nCreateBooking\nUpdateBooking\nPartialUpdateBooking\nDeleteBooking\nPing\nHealthCheck\nrestful-booker\nAPI documentation for the playground API restful-booker. Click here to go back to Home\n1.0.0 \nAuth\nAuth - CreateToken\n1.0.0 \n\nCreates a new auth token to use for access to the PUT and DELETE /booking\n\nPOST\nhttps://restful-booker.herokuapp.com/auth\nExample 1:\ncurl -X POST \\\n  https://restful-booker.herokuapp.com/auth \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"username\" : \"admin\",\n    \"password\" : \"[REDACTED-PUBLISHED-DEMO-PASSWORD]\"\n}'\nHeader\nField\tType\tDescription\nContent-Type\tstring\t\n\nSets the format of payload you are sending\n\nDefault value: application/json\n\nRequest body\nField\tType\tDescription\nusername\tString\t\n\nUsername for authentication\n\nDefault value: admin\n\n\npassword\tString\t\n\nPassword for authentication\n\nDefault value: [REDACTED-PUBLISHED-DEMO-PASSWORD]\n\nSuccess 200\nField\tType\tDescription\ntoken\tString\t\n\nToken to use in future requests\n\nResponse:\nHTTP/1.1 200 OK\n\n{\n    \"token\": \"[REDACTED-EXAMPLE-TOKEN]\"\n}\nBooking\nBooking - GetBookingIds\n1.0.0 \n\nReturns the ids of all the bookings that exist within the API. Can take optional query strings to search and return a subset of booking ids.\n\nGET\nhttps://restful-booker.herokuapp.com/booking\nExample 1 (All IDs):\nExample 2 (Filter by name):\nExample 3 (Filter by checkin/checkout date):\ncurl -i https://restful-booker.herokuapp.com/booking\nParameter\nField\tType\tDescription\nfirstname\noptional\n\tString\t\n\nReturn bookings with a specific firstname\n\n\nlastname\noptional\n\tString\t\n\nReturn bookings with a specific lastname\n\n\ncheckin\noptional\n\tdate\t\n\nReturn bookings that have a checkin date greater than or equal to the set checkin date. Format must be CCYY-MM-DD\n\n\ncheckout\noptional\n\tdate\t\n\nReturn bookings that have a checkout date greater than or equal to the set checkout date. Format must be CCYY-MM-DD\n\nSuccess 200\nField\tType\tDescription\nobject\tobject[]\t\n\nArray of objects that contain unique booking IDs\n\n\n  bookingid\tnumber\t\n\nID of a specific booking that matches search criteria\n\nResponse:\nHTTP/1.1 200 OK\n\n[\n  {\n    \"bookingid\": 1\n  },\n  {\n    \"bookingid\": 2\n  },\n  {\n    \"bookingid\": 3\n  },\n  {\n    \"bookingid\": 4\n  }\n]\nBooking - GetBooking\n1.0.0 \n\nReturns a specific booking based upon the booking id provided\n\nGET\nhttps://restful-booker.herokuapp.com/booking/:id\nExample 1 (Get booking):\ncurl -i https://restful-booker.herokuapp.com/booking/1\nHeader\nField\tType\tDescription\nAccept\tstring\t\n\nSets what format the response body is returned in. Can be application/json or application/xml\n\nDefault value: application/json\n\nUrl Parameter\nField\tType\tDescription\nid\tString\t\n\nThe id of the booking you would like to retrieve\n\nSuccess 200\nField\tType\tDescription\nfirstname\tString\t\n\nFirstname for the guest who made the booking\n\n\nlastname\tString\t\n\nLastname for the guest who made the booking\n\n\ntotalprice\tNumber\t\n\nThe total price for the booking\n\n\ndepositpaid\tBoolean\t\n\nWhether the deposit has been paid or not\n\n\nbookingdates\tObject\t\n\nSub-object that contains the checkin and checkout dates\n\n\n  checkin\tDate\t\n\nDate the guest is checking in\n\n\n  checkout\tDate\t\n\nDate the guest is checking out\n\n\nadditionalneeds\tString\t\n\nAny other needs the guest has\n\nJSON Response:\nXML Response:\nURL Response:\nHTTP/1.1 200 OK\n\n{\n    \"firstname\": \"Sally\",\n    \"lastname\": \"Brown\",\n    \"totalprice\": 111,\n    \"depositpaid\": true,\n    \"bookingdates\": {\n        \"checkin\": \"2013-02-23\",\n        \"checkout\": \"2014-10-23\"\n    },\n    \"additionalneeds\": \"Breakfast\"\n}\nBooking - CreateBooking\n1.0.0 \n\nCreates a new booking in the API\n\nPOST\nhttps://restful-booker.herokuapp.com/booking\nJSON example usage:\nXML example usage:\nURLencoded example usage:\ncurl -X POST \\\n  https://restful-booker.herokuapp.com/booking \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"firstname\" : \"Jim\",\n    \"lastname\" : \"Brown\",\n    \"totalprice\" : 111,\n    \"depositpaid\" : true,\n    \"bookingdates\" : {\n        \"checkin\" : \"2018-01-01\",\n        \"checkout\" : \"2019-01-01\"\n    },\n    \"additionalneeds\" : \"Breakfast\"\n}'\nHeader\nField\tType\tDescription\nContent-Type\tstring\t\n\nSets the format of payload you are sending. Can be application/json or text/xml\n\nDefault value: application/json\n\n\nAccept\tstring\t\n\nSets what format the response body is returned in. Can be application/json or application/xml\n\nDefault value: application/json\n\nRequest body\nField\tType\tDescription\nfirstname\tString\t\n\nFirstname for the guest who made the booking\n\n\nlastname\tString\t\n\nLastname for the guest who made the booking\n\n\ntotalprice\tNumber\t\n\nThe total price for the booking\n\n\ndepositpaid\tBoolean\t\n\nWhether the deposit has been paid or not\n\n\n  checkin\tDate\t\n\nDate the guest is checking in\n\n\n  checkout\tDate\t\n\nDate the guest is checking out\n\n\nadditionalneeds\tString\t\n\nAny other needs the guest has\n\nSuccess 200\nField\tType\tDescription\nbookingid\tNumber\t\n\nID for newly created booking\n\n\nbooking\tObject\t\n\nObject that contains\n\n\n  firstname\tString\t\n\nFirstname for the guest who made the booking\n\n\n  lastname\tString\t\n\nLastname for the guest who made the booking\n\n\n  totalprice\tNumber\t\n\nThe total price for the booking\n\n\n  depositpaid\tBoolean\t\n\nWhether the deposit has been paid or not\n\n\n  bookingdates\tObject\t\n\nSub-object that contains the checkin and checkout dates\n\n\n    checkin\tDate\t\n\nDate the guest is checking in\n\n\n    checkout\tDate\t\n\nDate the guest is checking out\n\n\n  additionalneeds\tString\t\n\nAny other needs the guest has\n\nJSON Response:\nXML Response:\nURL Response:\nHTTP/1.1 200 OK\n\n{\n    \"bookingid\": 1,\n    \"booking\": {\n        \"firstname\": \"Jim\",\n        \"lastname\": \"Brown\",\n        \"totalprice\": 111,\n        \"depositpaid\": true,\n        \"bookingdates\": {\n            \"checkin\": \"2018-01-01\",\n            \"checkout\": \"2019-01-01\"\n        },\n        \"additionalneeds\": \"Breakfast\"\n    }\n}\nBooking - UpdateBooking\n1.0.0 \n\nUpdates a current booking\n\nPUT\nhttps://restful-booker.herokuapp.com/booking/:id\nJSON example usage:\nXML example usage:\nURLencoded example usage:\ncurl -X PUT \\\n  https://restful-booker.herokuapp.com/booking/1 \\\n  -H 'Content-Type: application/json' \\\n  -H 'Accept: application/json' \\\n  -H 'Cookie: token=[REDACTED-EXAMPLE-TOKEN]' \\\n  -d '{\n    \"firstname\" : \"James\",\n    \"lastname\" : \"Brown\",\n    \"totalprice\" : 111,\n    \"depositpaid\" : true,\n    \"bookingdates\" : {\n        \"checkin\" : \"2018-01-01\",\n        \"checkout\" : \"2019-01-01\"\n    },\n    \"additionalneeds\" : \"Breakfast\"\n}'\nHeader\nField\tType\tDescription\nContent-Type\tstring\t\n\nSets the format of payload you are sending. Can be application/json or text/xml\n\nDefault value: application/json\n\n\nAccept\tstring\t\n\nSets what format the response body is returned in. Can be application/json or application/xml\n\nDefault value: application/json\n\n\nCookie\noptional\n\tstring\t\n\nSets an authorization token to access the PUT endpoint, can be used as an alternative to the Authorization\n\nDefault value: token=<token_value>\n\n\nAuthorization\noptional\n\tstring\t\n\n[REDACTED-EXAMPLE-BASIC-AUTH]] Basic authorization header to access the PUT endpoint, can be used as an alternative to the Cookie header\n\nDefault value: Basic\n\nUrl Parameter\nField\tType\tDescription\nid\tNumber\t\n\nID for the booking you want to update\n\nRequest body\nField\tType\tDescription\nfirstname\tString\t\n\nFirstname for the guest who made the booking\n\n\nlastname\tString\t\n\nLastname for the guest who made the booking\n\n\ntotalprice\tNumber\t\n\nThe total price for the booking\n\n\ndepositpaid\tBoolean\t\n\nWhether the deposit has been paid or not\n\n\n  checkin\tDate\t\n\nDate the guest is checking in\n\n\n  checkout\tDate\t\n\nDate the guest is checking out\n\n\nadditionalneeds\tString\t\n\nAny other needs the guest has\n\nSuccess 200\nField\tType\tDescription\nfirstname\tString\t\n\nFirstname for the guest who made the booking\n\n\nlastname\tString\t\n\nLastname for the guest who made the booking\n\n\ntotalprice\tNumber\t\n\nThe total price for the booking\n\n\ndepositpaid\tBoolean\t\n\nWhether the deposit has been paid or not\n\n\nbookingdates\tObject\t\n\nSub-object that contains the checkin and checkout dates\n\n\n  checkin\tDate\t\n\nDate the guest is checking in\n\n\n  checkout\tDate\t\n\nDate the guest is checking out\n\n\nadditionalneeds\tString\t\n\nAny other needs the guest has\n\nJSON Response:\nXML Response:\nURL Response:\nHTTP/1.1 200 OK\n\n{\n    \"firstname\" : \"James\",\n    \"lastname\" : \"Brown\",\n    \"totalprice\" : 111,\n    \"depositpaid\" : true,\n    \"bookingdates\" : {\n        \"checkin\" : \"2018-01-01\",\n        \"checkout\" : \"2019-01-01\"\n    },\n    \"additionalneeds\" : \"Breakfast\"\n}\nBooking - PartialUpdateBooking\n1.0.0 \n\nUpdates a current booking with a partial payload\n\nPATCH\nhttps://restful-booker.herokuapp.com/booking/:id\nJSON example usage:\nXML example usage:\nURLencoded example usage:\ncurl -X PUT \\\n  https://restful-booker.herokuapp.com/booking/1 \\\n  -H 'Content-Type: application/json' \\\n  -H 'Accept: application/json' \\\n  -H 'Cookie: token=[REDACTED-EXAMPLE-TOKEN]' \\\n  -d '{\n    \"firstname\" : \"James\",\n    \"lastname\" : \"Brown\"\n}'\nHeader\nField\tType\tDescription\nContent-Type\tstring\t\n\nSets the format of payload you are sending. Can be application/json or text/xml\n\nDefault value: application/json\n\n\nAccept\tstring\t\n\nSets what format the response body is returned in. Can be application/json or application/xml\n\nDefault value: application/json\n\n\nCookie\noptional\n\tstring\t\n\nSets an authorization token to access the PUT endpoint, can be used as an alternative to the Authorization\n\nDefault value: token=<token_value>\n\n\nAuthorization\noptional\n\tstring\t\n\n[REDACTED-EXAMPLE-BASIC-AUTH]] Basic authorization header to access the PUT endpoint, can be used as an alternative to the Cookie header\n\nDefault value: Basic\n\nUrl Parameter\nField\tType\tDescription\nid\tNumber\t\n\nID for the booking you want to update\n\nRequest body\nField\tType\tDescription\nfirstname\noptional\n\tString\t\n\nFirstname for the guest who made the booking\n\n\nlastname\noptional\n\tString\t\n\nLastname for the guest who made the booking\n\n\ntotalprice\noptional\n\tNumber\t\n\nThe total price for the booking\n\n\ndepositpaid\noptional\n\tBoolean\t\n\nWhether the deposit has been paid or not\n\n\n  checkin\noptional\n\tDate\t\n\nDate the guest is checking in\n\n\n  checkout\noptional\n\tDate\t\n\nDate the guest is checking out\n\n\nadditionalneeds\noptional\n\tString\t\n\nAny other needs the guest has\n\nSuccess 200\nField\tType\tDescription\nfirstname\tString\t\n\nFirstname for the guest who made the booking\n\n\nlastname\tString\t\n\nLastname for the guest who made the booking\n\n\ntotalprice\tNumber\t\n\nThe total price for the booking\n\n\ndepositpaid\tBoolean\t\n\nWhether the deposit has been paid or not\n\n\nbookingdates\tObject\t\n\nSub-object that contains the checkin and checkout dates\n\n\n  checkin\tDate\t\n\nDate the guest is checking in\n\n\n  checkout\tDate\t\n\nDate the guest is checking out\n\n\nadditionalneeds\tString\t\n\nAny other needs the guest has\n\nJSON Response:\nXML Response:\nURL Response:\nHTTP/1.1 200 OK\n\n{\n    \"firstname\" : \"James\",\n    \"lastname\" : \"Brown\",\n    \"totalprice\" : 111,\n    \"depositpaid\" : true,\n    \"bookingdates\" : {\n        \"checkin\" : \"2018-01-01\",\n        \"checkout\" : \"2019-01-01\"\n    },\n    \"additionalneeds\" : \"Breakfast\"\n}\nBooking - DeleteBooking\n1.0.0 \n\nDeletes a booking from the API. Requires an authorization token to be set in the header or a Basic auth header.\n\nDELETE\nhttps://restful-booker.herokuapp.com/booking/1\nExample 1 (Cookie):\nExample 2 (Basic auth):\ncurl -X DELETE \\\n  https://restful-booker.herokuapp.com/booking/1 \\\n  -H 'Content-Type: application/json' \\\n  -H 'Cookie: token=[REDACTED-EXAMPLE-TOKEN]'\nHeader\nField\tType\tDescription\nCookie\noptional\n\tstring\t\n\nSets an authorization token to access the DELETE endpoint, can be used as an alternative to the Authorization\n\nDefault value: token=<token_value>\n\n\nAuthorization\noptional\n\tstring\t\n\n[REDACTED-EXAMPLE-BASIC-AUTH]] Basic authorization header to access the DELETE endpoint, can be used as an alternative to the Cookie header\n\nDefault value: Basic\n\nUrl Parameter\nField\tType\tDescription\nid\tNumber\t\n\nID for the booking you want to update\n\nSuccess 200\nField\tType\tDescription\nOK\tString\t\n\nDefault HTTP 201 response\n\nResponse:\nHTTP/1.1 201 Created\nPing\nPing - HealthCheck\n1.0.0 \n\nA simple health check endpoint to confirm whether the API is up and running.\n\nGET\nhttps://restful-booker.herokuapp.com/ping\nPing server:\ncurl -i https://restful-booker.herokuapp.com/ping\nSuccess 200\nField\tType\tDescription\nOK\tString\t\n\nDefault HTTP 201 response\n\nResponse:\nHTTP/1.1 201 Created\nGenerated with apidoc 0.25.0 - 2025-06-11T20:24:26.733Z"
+}

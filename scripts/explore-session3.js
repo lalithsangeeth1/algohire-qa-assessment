@@ -1,0 +1,26 @@
+const { chromium } = require('@playwright/test');
+const fs = require('fs');
+const path = require('path');
+
+const root=path.resolve(__dirname,'..'); const out=path.join(root,'evidence','exploratory','session-3'); fs.mkdirSync(out,{recursive:true});
+const result={charter:'Website/API integration, network inspection, boundaries and state recovery',startedAt:new Date().toISOString(),actions:[],network:[]};
+const redact=s=>String(s||'').replace(/("?(?:password|token|authorization|cookie)"?\s*[:=]\s*")[^"]+/gi,'$1[REDACTED]');
+(async()=>{
+ const browser=await chromium.launch({channel:'chrome',headless:true}); const context=await browser.newContext({viewport:{width:1440,height:900}}); const page=await context.newPage();
+ page.on('response',async r=>{if(!r.url().includes('/ui-api/'))return;let body='';try{body=(await r.text()).slice(0,8000)}catch{}result.network.push({at:new Date().toISOString(),method:r.request().method(),url:r.url(),status:r.status(),requestBody:redact(r.request().postData()),responseBody:redact(body)});});
+ const suffix=Date.now().toString().slice(-6); const subject=`QA lifecycle ${suffix}`;
+ await page.goto('https://automationintesting.online/',{waitUntil:'networkidle',timeout:45000});
+ await page.locator('#name').fill('Algo QA Fictional'); await page.locator('#email').fill(`algoqa${suffix}@example.test`); await page.locator('#phone').fill('01234567890'); await page.locator('#subject').fill(subject); await page.locator('#description').fill('Fictional message created for a verified public-to-admin state transition and removed immediately.');
+ const before=result.network.length; await page.getByRole('button',{name:'Submit'}).click(); await page.waitForTimeout(700);
+ const messageEvent=result.network.slice(before).find(x=>x.url.includes('/ui-api/message')&&x.method==='POST'); let messageId; try{messageId=JSON.parse(messageEvent?.responseBody||'{}').messageid}catch{}
+ result.actions.push({action:'Submit fictional contact message through public UI',subject,messageId,event:messageEvent,text:(await page.locator('body').innerText()).slice(-5000)}); await page.screenshot({path:path.join(out,'message-submitted.png'),fullPage:true});
+ await page.goto('https://automationintesting.online/admin/',{waitUntil:'networkidle'}); const inputs=page.locator('input'); await inputs.nth(0).fill(process.env.RBP_USERNAME||''); await inputs.nth(1).fill(process.env.RBP_PASSWORD||''); await page.getByRole('button',{name:/login/i}).click(); await page.waitForURL(/\/admin\/rooms/,{timeout:10000}); await page.waitForLoadState('networkidle');
+ const roomsText=await page.locator('body').innerText(); result.actions.push({action:'Observe unread count after public submission',text:roomsText,subject});
+ await page.goto('https://automationintesting.online/admin/message',{waitUntil:'networkidle'}); const listText=await page.locator('body').innerText(); result.actions.push({action:'Verify own message in admin list',subject,found:listText.includes(subject),text:listText}); await page.screenshot({path:path.join(out,'admin-message-list.png'),fullPage:true});
+ const subjectMatch=page.getByText(subject,{exact:false}).first(); if(await subjectMatch.count()){await subjectMatch.click();await page.waitForTimeout(500);result.actions.push({action:'Open own message',subject,text:await page.locator('body').innerText()});await page.screenshot({path:path.join(out,'admin-message-open.png'),fullPage:true});}
+ let deleted=false; const deleteButton=page.getByRole('button',{name:/delete/i}).first(); if(await deleteButton.count()){await deleteButton.click();await page.waitForTimeout(500);deleted=true;}
+ if(!deleted&&messageId){const response=await context.request.delete(`https://automationintesting.online/ui-api/message/${messageId}`);result.actions.push({action:'Delete own message through API cleanup',messageId,status:response.status(),body:await response.text()});deleted=response.ok();}
+ await page.goto('https://automationintesting.online/admin/message',{waitUntil:'networkidle'}); const afterText=await page.locator('body').innerText(); result.actions.push({action:'Verify own message cleanup and state recovery',subject,deleted,stillPresent:afterText.includes(subject),text:afterText}); await page.screenshot({path:path.join(out,'admin-message-after-cleanup.png'),fullPage:true});
+ const malformed=await context.request.get('https://automationintesting.online/ui-api/room?checkin=not-a-date&checkout=2027-03-14'); result.actions.push({action:'Safely vary captured availability request with malformed check-in',status:malformed.status(),body:await malformed.text()});
+ result.endedAt=new Date().toISOString();result.environment={browser:await browser.version(),os:process.platform,viewport:'1440x900',device:'Desktop'};fs.writeFileSync(path.join(out,'session.json'),JSON.stringify(result,null,2));await browser.close();console.log(JSON.stringify({startedAt:result.startedAt,endedAt:result.endedAt,subject,messageId,deleted,stillPresent:afterText.includes(subject),actions:result.actions.length},null,2));
+})().catch(e=>{result.error=e.stack;result.endedAt=new Date().toISOString();fs.writeFileSync(path.join(out,'session.json'),JSON.stringify(result,null,2));console.error(e);process.exit(1)});

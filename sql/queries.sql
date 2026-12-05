@@ -1,0 +1,14 @@
+-- BLOCKED pending the exact table and column names from the assessment PDF.
+-- Fixed evaluation timestamp required by the brief: TIMESTAMP '2026-03-01 00:00:00'.
+--
+-- Query contracts to implement once the source SQL is attached:
+-- 1. Every room plus confirmed booking count and total booked value, retaining zero-booking rooms.
+-- 2. Guests with multiple bookings using GROUP BY and HAVING COUNT(*) > 1.
+-- 3. Rooms available [2026-03-12, 2026-03-14), treating checkout day as reusable.
+-- 4. Nights booked per room intersected with [2026-03-01, 2026-04-01).
+--
+-- Audit queries must then cover overlaps, invalid nights, duplicates, status case,
+-- orphan references, email/missing values, prices/totals, payment duplication and
+-- balance, failed/deposit/refund inconsistencies, and creation/payment timestamps.
+-- Do not run guessed SQL against a different schema and label it as assessment output.
+

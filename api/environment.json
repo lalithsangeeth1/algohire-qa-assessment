@@ -1,0 +1,64 @@
+{
+  "id": "98bd8ad2-4c20-4217-a11b-qa-assessment-env",
+  "name": "Algohire QA - Sanitized environment",
+  "values": [
+    {
+      "key": "baseUrl",
+      "value": "https://restful-booker.herokuapp.com",
+      "enabled": true
+    },
+    {
+      "key": "username",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "password",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "token",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "bookingId",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "zeroNightId",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "invertedDateId",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "negativePriceId",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "runId",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "firstname",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "lastname",
+      "value": "",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment",
+  "_postman_exported_at": "2026-12-05T05:46:11.917Z",
+  "_postman_exported_using": "Codex artifact builder (secrets intentionally blank)"
+}

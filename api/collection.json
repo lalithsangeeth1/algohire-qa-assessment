@@ -1,0 +1,1142 @@
+{
+  "info": {
+    "_postman_id": "b6f1c52c-f706-4a56-a08c-qa-assessment-2026",
+    "name": "Algohire QA - Restful-booker verified collection",
+    "description": "Self-contained positive, negative, edge, authentication, permission and cleanup workflow. Generated fictional data only.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "",
+          "if (!pm.environment.get('runId')) {",
+          "  const id = Date.now().toString();",
+          "  pm.environment.set('runId', id);",
+          "  pm.environment.set('firstname', 'AlgoQA'+id.slice(-6));",
+          "  pm.environment.set('lastname', 'Fictional'+id.slice(-5));",
+          "}",
+          ""
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Health check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/ping",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "ping"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test('Response time is below shared-environment threshold (5000 ms)', () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+              "pm.test('Server header is present', () => pm.expect(pm.response.headers.has('Server')).to.eql(true));",
+              "",
+              "",
+              "pm.test('Health check returns the observed documented example status 201', () => pm.response.to.have.status(201));",
+              "pm.test('Health check body is Created', () => pm.expect(pm.response.text()).to.eql('Created'));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Create auth token - valid credentials",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/auth",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "auth"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\":\"{{username}}\",\"password\":\"{{password}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test('Response time is below shared-environment threshold (5000 ms)', () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+              "pm.test('Server header is present', () => pm.expect(pm.response.headers.has('Server')).to.eql(true));",
+              "",
+              "",
+              "pm.test('Valid authentication returns 200', () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test('Token is non-empty', () => pm.expect(body.token).to.be.a('string').and.not.empty);",
+              "pm.environment.set('token', body.token);",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Create auth token - invalid credentials",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/auth",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "auth"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\":\"invalid-{{runId}}\",\"password\":\"wrong\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test('Response time is below shared-environment threshold (5000 ms)', () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+              "pm.test('Server header is present', () => pm.expect(pm.response.headers.has('Server')).to.eql(true));",
+              "",
+              "",
+              "pm.test('Invalid credentials are rejected semantically', () => pm.expect(pm.response.json().reason).to.eql('Bad credentials'));",
+              "pm.test('Observed invalid credential status is 200', () => pm.response.to.have.status(200));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 List booking IDs",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/booking",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "booking"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test('Response time is below shared-environment threshold (5000 ms)', () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+              "pm.test('Server header is present', () => pm.expect(pm.response.headers.has('Server')).to.eql(true));",
+              "",
+              "",
+              "pm.test('List returns 200', () => pm.response.to.have.status(200));",
+              "pm.test('List is an array of numeric IDs', () => { const b=pm.response.json(); pm.expect(b).to.be.an('array'); b.slice(0,10).forEach(x=>pm.expect(x.bookingid).to.be.a('number')); });",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Create primary booking",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/booking",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "booking"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstname\": \"{{firstname}}\",\n  \"lastname\": \"{{lastname}}\",\n  \"totalprice\": 321,\n  \"depositpaid\": true,\n  \"bookingdates\": { \"checkin\": \"2027-03-12\", \"checkout\": \"2027-03-14\" },\n  \"additionalneeds\": \"Vegetarian breakfast\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test('Response time is below shared-environment threshold (5000 ms)', () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+              "pm.test('Server header is present', () => pm.expect(pm.response.headers.has('Server')).to.eql(true));",
+              "",
+              "",
+              "pm.test('Create returns 200', () => pm.response.to.have.status(200));",
+              "const body=pm.response.json(); pm.environment.set('bookingId', body.bookingid);",
+              "pm.test('Created booking echoes dynamic guest data', () => { pm.expect(body.booking.firstname).to.eql(pm.environment.get('firstname')); pm.expect(body.booking.lastname).to.eql(pm.environment.get('lastname')); });",
+              "pm.test('Created booking has numeric ID', () => pm.expect(body.bookingid).to.be.a('number'));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Get primary booking",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/booking/{{bookingId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "booking",
+            "{{bookingId}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test('Response time is below shared-environment threshold (5000 ms)', () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+              "pm.test('Server header is present', () => pm.expect(pm.response.headers.has('Server')).to.eql(true));",
+              "",
+              "",
+              "pm.test('Get returns 200', () => pm.response.to.have.status(200));",
+              "const body=pm.response.json(); pm.test('Retrieved record matches created data', () => { pm.expect(body.firstname).to.eql(pm.environment.get('firstname')); pm.expect(body.bookingdates.checkout).to.eql('2027-03-14'); });",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Full update with token cookie",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "token={{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/booking/{{bookingId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "booking",
+            "{{bookingId}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n \"firstname\":\"{{firstname}}\",\"lastname\":\"Updated-{{runId}}\",\"totalprice\":450,\"depositpaid\":false,\n \"bookingdates\":{\"checkin\":\"2027-03-13\",\"checkout\":\"2027-03-16\"},\"additionalneeds\":\"Late arrival\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test('Response time is below shared-environment threshold (5000 ms)', () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+              "pm.test('Server header is present', () => pm.expect(pm.response.headers.has('Server')).to.eql(true));",
+              "",
+              "",
+              "pm.test('Token-authenticated update returns 200', () => pm.response.to.have.status(200));",
+              "const b=pm.response.json(); pm.test('Full update replaces values',()=>{pm.expect(b.lastname).to.eql('Updated-'+pm.environment.get('runId'));pm.expect(b.totalprice).to.eql(450);pm.expect(b.depositpaid).to.eql(false);});",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 Partial update with token cookie",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "token={{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/booking/{{bookingId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "booking",
+            "{{bookingId}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"firstname\":\"Patched-{{runId}}\",\"additionalneeds\":\"Quiet room\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test('Response time is below shared-environment threshold (5000 ms)', () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+              "pm.test('Server header is present', () => pm.expect(pm.response.headers.has('Server')).to.eql(true));",
+              "",
+              "",
+              "pm.test('Token-authenticated partial update returns 200', () => pm.response.to.have.status(200));",
+              "const b=pm.response.json(); pm.test('Patch changes selected fields and preserves others',()=>{pm.expect(b.firstname).to.eql('Patched-'+pm.environment.get('runId'));pm.expect(b.totalprice).to.eql(450);pm.expect(b.additionalneeds).to.eql('Quiet room');});",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 Verify updated booking",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/booking/{{bookingId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "booking",
+            "{{bookingId}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test('Response time is below shared-environment threshold (5000 ms)', () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+              "pm.test('Server header is present', () => pm.expect(pm.response.headers.has('Server')).to.eql(true));",
+              "",
+              "",
+              "pm.test('Verification get returns 200',()=>pm.response.to.have.status(200)); const b=pm.response.json();",
+              "pm.test('Persisted values match the chained updates',()=>{pm.expect(b.firstname).to.eql('Patched-'+pm.environment.get('runId'));pm.expect(b.lastname).to.eql('Updated-'+pm.environment.get('runId'));pm.expect(b.bookingdates.checkout).to.eql('2027-03-16');});",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 Update without authentication",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/booking/{{bookingId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "booking",
+            "{{bookingId}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"firstname\":\"MustNotApply\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test('Response time is below shared-environment threshold (5000 ms)', () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+              "pm.test('Server header is present', () => pm.expect(pm.response.headers.has('Server')).to.eql(true));",
+              "",
+              "",
+              "pm.test('Missing authentication is forbidden',()=>pm.response.to.have.status(403)); pm.test('Forbidden body is returned',()=>pm.expect(pm.response.text()).to.include('Forbidden'));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 Update with invalid token",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "token=definitely-invalid"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/booking/{{bookingId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "booking",
+            "{{bookingId}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"firstname\":\"MustNotApply\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test('Response time is below shared-environment threshold (5000 ms)', () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+              "pm.test('Server header is present', () => pm.expect(pm.response.headers.has('Server')).to.eql(true));",
+              "",
+              "",
+              "pm.test('Invalid token is forbidden',()=>pm.response.to.have.status(403));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 Full update with Basic authentication",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/booking/{{bookingId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "booking",
+            "{{bookingId}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n \"firstname\":\"Basic-{{runId}}\",\"lastname\":\"Updated-{{runId}}\",\"totalprice\":451,\"depositpaid\":true,\n \"bookingdates\":{\"checkin\":\"2027-03-13\",\"checkout\":\"2027-03-16\"},\"additionalneeds\":\"Basic auth verified\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{username}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test('Response time is below shared-environment threshold (5000 ms)', () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+              "pm.test('Server header is present', () => pm.expect(pm.response.headers.has('Server')).to.eql(true));",
+              "",
+              "",
+              "pm.test('Documented Basic auth method succeeds',()=>pm.response.to.have.status(200)); pm.test('Basic-auth update persisted response value',()=>pm.expect(pm.response.json().firstname).to.eql('Basic-'+pm.environment.get('runId')));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 Public GET with invalid credentials header",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Basic aW52YWxpZDppbnZhbGlk"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/booking/{{bookingId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "booking",
+            "{{bookingId}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test('Response time is below shared-environment threshold (5000 ms)', () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+              "pm.test('Server header is present', () => pm.expect(pm.response.headers.has('Server')).to.eql(true));",
+              "",
+              "",
+              "pm.test('Public GET remains accessible despite irrelevant invalid auth',()=>pm.response.to.have.status(200));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 Reject zero-night booking",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/booking",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "booking"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n \"firstname\":\"ZeroNight\",\"lastname\":\"{{runId}}\",\"totalprice\":100,\"depositpaid\":false,\n \"bookingdates\":{\"checkin\":\"2027-04-10\",\"checkout\":\"2027-04-10\"},\"additionalneeds\":\"Validation probe\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test('Response time is below shared-environment threshold (5000 ms)', () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+              "pm.test('Server header is present', () => pm.expect(pm.response.headers.has('Server')).to.eql(true));",
+              "",
+              "",
+              "if (pm.response.code===200) { pm.environment.set('zeroNightId', pm.response.json().bookingid); }",
+              "pm.test('Zero-night booking should be rejected with 4xx',()=>pm.expect(pm.response.code).to.be.within(400,499));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15 Reject inverted-date booking",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/booking",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "booking"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n \"firstname\":\"Inverted\",\"lastname\":\"{{runId}}\",\"totalprice\":100,\"depositpaid\":false,\n \"bookingdates\":{\"checkin\":\"2027-04-12\",\"checkout\":\"2027-04-10\"},\"additionalneeds\":\"Validation probe\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test('Response time is below shared-environment threshold (5000 ms)', () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+              "pm.test('Server header is present', () => pm.expect(pm.response.headers.has('Server')).to.eql(true));",
+              "",
+              "",
+              "if (pm.response.code===200) { pm.environment.set('invertedDateId', pm.response.json().bookingid); }",
+              "pm.test('Checkout before check-in should be rejected with 4xx',()=>pm.expect(pm.response.code).to.be.within(400,499));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "16 Reject negative total price",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/booking",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "booking"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n \"firstname\":\"NegativePrice\",\"lastname\":\"{{runId}}\",\"totalprice\":-1,\"depositpaid\":false,\n \"bookingdates\":{\"checkin\":\"2027-04-10\",\"checkout\":\"2027-04-11\"},\"additionalneeds\":\"Validation probe\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test('Response time is below shared-environment threshold (5000 ms)', () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+              "pm.test('Server header is present', () => pm.expect(pm.response.headers.has('Server')).to.eql(true));",
+              "",
+              "",
+              "if (pm.response.code===200) { pm.environment.set('negativePriceId', pm.response.json().bookingid); }",
+              "pm.test('Negative total price should be rejected with 4xx',()=>pm.expect(pm.response.code).to.be.within(400,499));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "17 Documentation example method - partial body sent as PUT",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Cookie",
+            "value": "token={{token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/booking/{{bookingId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "booking",
+            "{{bookingId}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"firstname\":\"DocLiteral\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test('Response time is below shared-environment threshold (5000 ms)', () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+              "pm.test('Server header is present', () => pm.expect(pm.response.headers.has('Server')).to.eql(true));",
+              "",
+              "",
+              "pm.test('Literal PUT with partial body does not succeed as a partial update',()=>pm.expect(pm.response.code).to.not.eql(200));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "18 Delete primary booking",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "token={{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/booking/{{bookingId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "booking",
+            "{{bookingId}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test('Response time is below shared-environment threshold (5000 ms)', () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+              "pm.test('Server header is present', () => pm.expect(pm.response.headers.has('Server')).to.eql(true));",
+              "",
+              "",
+              "pm.test('Authenticated delete returns observed documented example status 201',()=>pm.response.to.have.status(201));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "19 Verify deleted booking is gone",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/booking/{{bookingId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "booking",
+            "{{bookingId}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test('Response time is below shared-environment threshold (5000 ms)', () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+              "pm.test('Server header is present', () => pm.expect(pm.response.headers.has('Server')).to.eql(true));",
+              "",
+              "",
+              "pm.test('Deleted booking returns 404',()=>pm.response.to.have.status(404)); pm.test('Deleted booking body is Not Found',()=>pm.expect(pm.response.text()).to.include('Not Found'));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "20 Cleanup zero-night probe",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "token={{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/booking/{{zeroNightId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "booking",
+            "{{zeroNightId}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.environment.get('zeroNightId')) { postman.setNextRequest('21 Cleanup inverted-date probe'); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test('Response time is below shared-environment threshold (5000 ms)', () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+              "pm.test('Server header is present', () => pm.expect(pm.response.headers.has('Server')).to.eql(true));",
+              "",
+              "",
+              "pm.test('Created zero-night probe was cleaned up',()=>pm.expect([201,404]).to.include(pm.response.code));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "21 Cleanup inverted-date probe",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "token={{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/booking/{{invertedDateId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "booking",
+            "{{invertedDateId}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (!pm.environment.get('invertedDateId')) { postman.setNextRequest('22 Cleanup negative-price probe'); }"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test('Response time is below shared-environment threshold (5000 ms)', () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+              "pm.test('Server header is present', () => pm.expect(pm.response.headers.has('Server')).to.eql(true));",
+              "",
+              "",
+              "pm.test('Created inverted-date probe was cleaned up',()=>pm.expect([201,404]).to.include(pm.response.code));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "22 Cleanup negative-price probe",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "token={{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/booking/{{negativePriceId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "booking",
+            "{{negativePriceId}}"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test('Response time is below shared-environment threshold (5000 ms)', () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+              "pm.test('Server header is present', () => pm.expect(pm.response.headers.has('Server')).to.eql(true));",
+              "",
+              "",
+              "pm.test('Created negative-price probe was cleaned up',()=>pm.expect([201,404]).to.include(pm.response.code));",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "23 Replay captured website availability request - inverted dates",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://automationintesting.online/ui-api/room?checkin=2027-04-12&checkout=2027-04-10",
+          "host": [
+            "automationintesting",
+            "online"
+          ],
+          "path": [
+            "ui-api",
+            "room?checkin=2027-04-12&checkout=2027-04-10"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "",
+              "pm.test('Response time is below shared-environment threshold (5000 ms)', () => pm.expect(pm.response.responseTime).to.be.below(5000));",
+              "pm.test('Server header is present', () => pm.expect(pm.response.headers.has('Server')).to.eql(true));",
+              "",
+              "",
+              "pm.test('Website API should reject checkout before check-in with 4xx',()=>pm.expect(pm.response.code).to.be.within(400,499));",
+              "pm.test('Observed response currently contains rooms',()=>pm.expect(pm.response.json().rooms).to.be.an('array').and.not.empty);",
+              ""
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
