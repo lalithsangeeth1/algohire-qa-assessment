@@ -1,0 +1,11 @@
+Hello, I am Lalith Sangeeth Jukant. This is my Algohire QA Engineer take-home walkthrough.
+
+I tested the Shady Meadows public website and its website API separately from the standalone Restful-booker API. The submission contains exactly thirty-five designed test cases, eight automation candidates, twenty-three Postman requests, four Playwright tests, twenty SQL queries, and ten verified defects. Every record created during live testing was removed.
+
+The API collection uses runtime credentials and dynamic variables. It authenticates, creates a booking, saves the generated identifier, retrieves it, performs full and partial updates, verifies persistence, deletes the booking, and confirms that a later retrieval returns not found. The final Newman run executed eighty-three assertions. Seventy-nine passed and four intentionally failed because the services accepted invalid business data. Every request checks its status, relevant response fields, server header, and a response-time threshold below five seconds.
+
+The most important live defect is invalid date handling. When check-in is after check-out, the Shady Meadows availability API returns HTTP two hundred and displays rooms. The same request was replayed in the Postman collection, and the Playwright test failed with a screenshot and trace. The standalone booking API also persisted zero-night and inverted stays. These defects can corrupt availability, pricing, occupancy, and revenue reports.
+
+The SQL audit used the exact supplied schema and seed with the fixed assessment clock. Four mandatory queries and sixteen audit queries completed. The most serious data issue is that bookings one and two overlap for room one between March twelfth and March fourteenth. The audit also found invalid stays, orphan references, duplicate identities, pricing errors, duplicate payments, and impossible timestamps.
+
+My recommendation is to enforce today less than or equal to check-in, and check-in before check-out, in both UI and API layers. Use one atomic booking transaction and a PostgreSQL exclusion constraint to prevent confirmed room overlaps. Keep these cases in smoke automation. The report, workbook, collection, source code, and sanitized evidence are available in my personal GitHub repository. Thank you.

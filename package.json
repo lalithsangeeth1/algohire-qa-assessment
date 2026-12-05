@@ -8,13 +8,18 @@
     "test": "playwright test --config automation/playwright.config.js",
     "artifacts": "node scripts/build-artifacts.js",
     "verify": "node scripts/verify-deliverables.js",
-    "sql:test": "node scripts/run-sql-audit.js"
+    "sql:test": "node scripts/run-sql-audit.js",
+    "video:render": "remotion render video/index.jsx QA-Walkthrough walkthrough/algohire-qa-walkthrough.mp4 --public-dir=video/public --codec=h264 --crf=20"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.1",
     "@playwright/test": "^1.57.0",
+    "@remotion/cli": "^4.0.548",
+    "@remotion/media": "^4.0.548",
+    "@remotion/transitions": "^4.0.548",
     "exceljs": "^4.4.0",
     "markdown-it": "^14.1.0",
-    "newman": "^6.2.1"
+    "newman": "^6.2.1",
+    "remotion": "^4.0.548"
   }
 }

@@ -4,4 +4,6 @@ test-results/
 .env
 *.log
 api/runtime-environment.json
+video/voices/
+walkthrough/preview-*.png
 

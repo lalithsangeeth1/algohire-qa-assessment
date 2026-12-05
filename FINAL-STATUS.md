@@ -14,7 +14,7 @@
 | Part 7 strategy/improvements | Complete | Pyramid, suites, checklist, data/reset/flaky policy, metrics and 5 improvements |
 | Bonus automation | Complete | 4 Playwright tests executed; 2 passed, 2 failed with traces/screenshots |
 | Professional PDF | Complete | Eight visually inspected A4 pages |
-| Walkthrough preparation | Complete | Exact <=3-minute script and commands; video recording/link remains manual |
+| Walkthrough video | Complete | 2:30 narrated 1080p MP4 in `walkthrough/` |
 
 ## Files created and modified
 
@@ -53,7 +53,7 @@ Executed the exact assessment seed in PostgreSQL-compatible PGlite using fixed t
 1. Conduct three genuine 45–60-minute exploratory sessions; replace or extend the short-charter notes.
 2. Run mobile, keyboard/screen-reader and automated accessibility coverage.
 3. Review the report and workbook in your own words; verify findings after environment resets.
-4. Record the walkthrough, add its URL to README, upload resume, and submit the Google Form.
+4. Watch the complete walkthrough, upload the resume, and submit the Google Form.
 
 ## Personal repository
 

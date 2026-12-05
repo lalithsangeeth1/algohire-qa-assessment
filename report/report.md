@@ -3,7 +3,7 @@
 **Candidate:** Lalith Sangeeth Jukant  
 **Execution date:** 5 December 2026 (IST)  
 **Systems:** Shady Meadows website and `/ui-api`; standalone Restful-booker API  
-**Status:** Web, API, SQL and automation work executed; manual time-box and video tasks disclosed below
+**Status:** Web, API, SQL, automation and walkthrough video completed; manual time-box tasks disclosed below
 
 ## Executive summary
 
@@ -269,5 +269,5 @@ Use run-scoped fictional names, capture generated IDs and delete only those IDs.
 
 - Complete three 45–60-minute manual exploratory sessions, retaining genuine start/end times and expanding/skipping coverage explicitly.
 - Run mobile, keyboard/screen-reader and automated accessibility checks.
-- Review every finding personally, record the walkthrough (maximum three minutes), insert its URL, upload the resume and submit the Google Form.
+- Review every finding and the 2:30 walkthrough video personally, upload the resume and submit the Google Form.
 

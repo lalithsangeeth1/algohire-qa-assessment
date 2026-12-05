@@ -26,7 +26,7 @@ This personal assessment tests the Shady Meadows website, its separate website A
 - Rebuild workbook: `node scripts/build-workbook.js`
 - Execute SQL audit: `npm run sql:test`
 
-Walkthrough video: **[add final video URL before submission]**
+Walkthrough video: [play or download the 2:30 narrated MP4](walkthrough/algohire-qa-walkthrough.mp4).
 
 ## AI usage disclosure
 
